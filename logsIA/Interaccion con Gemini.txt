@@ -1,0 +1,762 @@
+﻿Desarrollo Backend LockAgenda Flask
+https://gemini.google.com/app/20dbec1d8c66a56b
+
+
+User prompt: Teniendo en cuenta esta planificación de tareas para el desarrollo de un proyecto de software y considerando el rol de un estudiante de ingeniería informatica. Realiza las tareas y genera el código necesario para completarlas. Se debe respetar las arquitectura MVC con la separacion por capas de las funcionalidades
+Response: Aquí tienes el desarrollo completo del Sprint 1 de LockAgenda, estructurado bajo el enfoque de un proyecto académico de Ingeniería de Software (47 GIIN - VIU).
+La solución implementa la arquitectura Modelo-Vista-Controlador (MVC) con separación de responsabilidades por capas (Persistencia/Acceso a Datos, Lógica de Negocio/Servicios, Controladores/Rutas y Vistas/Templates), cumpliendo con todas las tareas técnicas (T01–T13) y las Historias de Usuario (HU-01, HU-02, HU-06 y HU-07).
+1. Diseño Arquitectónico y Estructura del Proyecto (T03, T04)
+Para mantener un código limpio, escalable y fácil de testear, dividimos la aplicación Flask en Blueprints (Controladores), Modelos (acceso a SQLite), Servicios (lógica de negocio y manejo de archivos) y Vistas (plantillas Jinja2).
+LockAgenda/
+├── app/
+│   ├── __init__.py              # Application Factory, configuración y registro de Blueprints
+│   ├── config.py                # Variables de configuración (rutas, secret key, uploads)
+│   ├── database/
+│   │   ├── __init__.py
+│   │   ├── connection.py        # (T08) Gestión de conexión SQLite y contexto
+│   │   └── schema.sql           # (T07) Script DDL de creación de tablas y datos semilla
+│   ├── models/                  # CAPA DE MODELO (Acceso a datos / DAO)
+│   │   ├── __init__.py
+│   │   ├── usuario_model.py     # (HU-01.4) Consultas de usuario
+│   │   └── empresa_model.py     # (HU-06.1, HU-07.2) CRUD de datos de la cerrajería
+│   ├── services/                # CAPA DE LÓGICA DE NEGOCIO
+│   │   ├── __init__.py
+│   │   ├── auth_service.py      # (HU-01.5, HU-01.6) Verificación de hash y autenticación
+│   │   └── empresa_service.py   # (HU-06.6, HU-06.7) Validaciones y guardado seguro de logo
+│   ├── controllers/             # CAPA DE CONTROLADOR (Blueprints y Rutas)
+│   │   ├── __init__.py
+│   │   ├── auth_controller.py   # (HU-01.3, HU-02.2, HU-02.4) Login, Logout y decorador @login_required
+│   │   └── empresa_controller.py# (HU-06.4, HU-06.5) Gestión y visualización de empresa
+│   ├── static/
+│   │   ├── css/
+│   │   │   └── styles.css       # Estilos corporativos
+│   │   └── uploads/             # Almacenamiento de logotipos subidos
+│   └── templates/               # CAPA DE VISTA (Jinja2)
+│       ├── base.html            # (T09, T10, HU-07.1, HU-07.3) Plantilla base, menú y header empresa
+│       ├── auth/
+│       │   └── login.html       # (HU-01.1, HU-01.2) Formulario de inicio de sesión
+│       ├── empresa/
+│       │   └── empresa.html     # (HU-06.2, HU-06.3) Formulario de configuración de empresa
+│       └── errors/
+│           ├── 404.html         # (T11) Página de error No Encontrado
+│           └── 500.html         # (T11) Página de error Interno
+├── tests/                       # ENTORNO DE PRUEBAS (T12)
+│   ├── conftest.py              # Fixtures de Flask y BD en memoria para pytest
+│   ├── test_auth.py             # (HU-01.8, HU-02.6) Pruebas de login, logout y rutas protegidas
+│   └── test_empresa.py          # (HU-06.8, HU-07.4) Pruebas de configuración y header
+├── .gitignore                   # (T02) Exclusiones de Git (venv, __pycache__, .db, uploads)
+├── requirements.txt             # (T01) Dependencias del proyecto
+├── run.py                       # Punto de entrada de la aplicación
+└── README.md                    # (T13) Documentación de instalación y ejecución
+
+2. Diseño de Base de Datos y Diccionario de Datos (T05, T06)
+Diagrama Entidad-Relación (DER) Inicial
++-----------------------+       +-------------------------+
+|       usuarios        |       |         empresa         |
++-----------------------+       +-------------------------+
+| PK id : INTEGER       |       | PK id : INTEGER         |
+|    username : TEXT    |       |    nombre : TEXT        |
+|    password_hash: TEXT|       |    nif_cif : TEXT       |
+|    nombre_completo:TXT|       |    direccion : TEXT     |
+|    rol : TEXT         |       |    telefono : TEXT      |
+|    activo : INTEGER   |       |    email : TEXT         |
++-----------------------+       |    logo_path : TEXT     |
+                               +-------------------------+
+
+(Nota: En este Sprint 1 ambas entidades operan de forma independiente; en futuros sprints se relacionarán con las órdenes de trabajo y clientes).
+Diccionario de Datos Inicial
+Tabla: usuarios (Almacena las credenciales de acceso al sistema).
+
+
+Campo
+	Tipo SQLite
+	Restricciones
+	Descripción
+	id
+	INTEGER
+	PRIMARY KEY AUTOINCREMENT
+	Identificador único del usuario.
+	username
+	TEXT
+	NOT NULL UNIQUE
+	Nombre de usuario para iniciar sesión.
+	password_hash
+	TEXT
+	NOT NULL
+	Contraseña encriptada mediante Werkzeug (pbkdf2:sha256).
+	nombre_completo
+	TEXT
+	NOT NULL
+	Nombre real del operario o administrador.
+	rol
+	TEXT
+	NOT NULL DEFAULT 'admin'
+	Rol dentro de la cerrajería (admin, tecnico).
+	activo
+	INTEGER
+	NOT NULL DEFAULT 1
+	Estado lógico del usuario (1 = activo, 0 = inactivo).
+	Tabla: empresa (Almacena la configuración corporativa y fiscal de la cerrajería; registro único id = 1).
+
+
+Campo
+	Tipo SQLite
+	Restricciones
+	Descripción
+	id
+	INTEGER
+	PRIMARY KEY CHECK (id = 1)
+	Garantiza un único registro de configuración corporativa.
+	nombre
+	TEXT
+	NOT NULL
+	Razón social o nombre comercial de la cerrajería.
+	nif_cif
+	TEXT
+	NOT NULL
+	Identificación fiscal (NIF/CIF/CUIT).
+	direccion
+	TEXT
+	NOT NULL
+	Dirección física del local.
+	telefono
+	TEXT
+	NOT NULL
+	Teléfono de contacto / urgencias 24h.
+	email
+	TEXT
+	NOT NULL
+	Correo electrónico corporativo.
+	logo_path
+	TEXT
+	NULL
+	Ruta relativa al archivo de logotipo en static/uploads/.
+	3. Implementación del Código Fuente
+3.1. Configuración y Base de Datos (app/config.py, app/database/)
+requirements.txt (T01)
+Flask==3.0.3
+Werkzeug==3.0.4
+pytest==8.3.3
+
+app/config.py
+import os
+
+BASE_DIR = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
+
+class Config:
+   SECRET_KEY = os.environ.get('SECRET_KEY', 'clave-secreta-desarrollo-lockagenda-2026')
+   DATABASE_PATH = os.path.join(BASE_DIR, 'lockagenda.db')
+   UPLOAD_FOLDER = os.path.join(BASE_DIR, 'app', 'static', 'uploads')
+   ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'webp'}
+   MAX_CONTENT_LENGTH = 2 * 1024 * 1024  # Límite de 2MB por logotipo
+
+class TestConfig(Config):
+   TESTING = True
+   DATABASE_PATH = ':memory:'
+
+app/database/schema.sql (T07, HU-06.1)
+CREATE TABLE IF NOT EXISTS usuarios (
+   id INTEGER PRIMARY KEY AUTOINCREMENT,
+   username TEXT NOT NULL UNIQUE,
+   password_hash TEXT NOT NULL,
+   nombre_completo TEXT NOT NULL,
+   rol TEXT NOT NULL DEFAULT 'admin',
+   activo INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE TABLE IF NOT EXISTS empresa (
+   id INTEGER PRIMARY KEY CHECK (id = 1),
+   nombre TEXT NOT NULL,
+   nif_cif TEXT NOT NULL,
+   direccion TEXT NOT NULL,
+   telefono TEXT NOT NULL,
+   email TEXT NOT NULL,
+   logo_path TEXT
+);
+
+app/database/connection.py (T08)
+import sqlite3
+import os
+from flask import current_app, g
+from werkzeug.security import generate_password_hash
+
+def get_db():
+   """Obtiene una conexión SQLite vinculada al contexto de la petición actual."""
+   if 'db' not in g:
+       db_path = current_app.config['DATABASE_PATH']
+       g.db = sqlite3.connect(db_path)
+       g.db.row_factory = sqlite3.Row  # Permite acceder a columnas por nombre
+   return g.db
+
+def close_db(e=None):
+   """Cierra la conexión al finalizar la petición."""
+   db = g.pop('db', None)
+   if db is not None:
+       db.close()
+
+def init_db():
+   """Inicializa el esquema de la base de datos e inserta un usuario admin por defecto."""
+   db = get_db()
+   schema_path = os.path.join(os.path.dirname(__file__), 'schema.sql')
+   with open(schema_path, 'r', encoding='utf-8') as f:
+       db.executescript(f.read())
+
+   # Insertar usuario administrador inicial si no existe
+   cursor = db.execute("SELECT id FROM usuarios WHERE username = ?", ('admin',))
+   if cursor.fetchone() is None:
+       hashed_pw = generate_password_hash('admin123')
+       db.execute(
+           "INSERT INTO usuarios (username, password_hash, nombre_completo, rol) VALUES (?, ?, ?, ?)",
+           ('admin', hashed_pw, 'Administrador Cerrajería', 'admin')
+       )
+       db.commit()
+
+3.2. Capa de Modelo (app/models/)
+app/models/usuario_model.py (HU-01.4)
+from app.database.connection import get_db
+
+class UsuarioModel:
+   @staticmethod
+   def obtener_por_username(username: str):
+       db = get_db()
+       cursor = db.execute(
+           "SELECT id, username, password_hash, nombre_completo, rol, activo FROM usuarios WHERE username = ?",
+           (username,)
+       )
+       return cursor.fetchone()
+
+app/models/empresa_model.py (HU-06.1, HU-07.2)
+from app.database.connection import get_db
+
+class EmpresaModel:
+   @staticmethod
+   def obtener_datos():
+       db = get_db()
+       cursor = db.execute(
+           "SELECT id, nombre, nif_cif, direccion, telefono, email, logo_path FROM empresa WHERE id = 1"
+       )
+       return cursor.fetchone()
+
+   @staticmethod
+   def guardar_o_actualizar(nombre: str, nif_cif: str, direccion: str, telefono: str, email: str, logo_path: str = None):
+       db = get_db()
+       existente = EmpresaModel.obtener_datos()
+
+       if existente:
+           # Si no se sube un nuevo logo, conservamos el anterior
+           logo_final = logo_path if logo_path is not None else existente['logo_path']
+           db.execute("""
+               UPDATE empresa
+               SET nombre = ?, nif_cif = ?, direccion = ?, telefono = ?, email = ?, logo_path = ?
+               WHERE id = 1
+           """, (nombre, nif_cif, direccion, telefono, email, logo_final))
+       else:
+           db.execute("""
+               INSERT INTO empresa (id, nombre, nif_cif, direccion, telefono, email, logo_path)
+               VALUES (1, ?, ?, ?, ?, ?, ?)
+           """, (nombre, nif_cif, direccion, telefono, email, logo_path))
+       db.commit()
+
+3.3. Capa de Servicios / Lógica de Negocio (app/services/)
+app/services/auth_service.py (HU-01.5, HU-01.6)
+from werkzeug.security import check_password_hash
+from app.models.usuario_model import UsuarioModel
+
+class AuthService:
+   @staticmethod
+   def autenticar_usuario(username: str, password: str):
+       if not username or not password:
+           return None
+
+       usuario = UsuarioModel.obtener_por_username(username.strip())
+       if usuario and usuario['activo'] == 1:
+           if check_password_hash(usuario['password_hash'], password):
+               return {
+                   'id': usuario['id'],
+                   'username': usuario['username'],
+                   'nombre_completo': usuario['nombre_completo'],
+                   'rol': usuario['rol']
+               }
+       return None
+
+app/services/empresa_service.py (HU-06.6, HU-06.7)
+import os
+import re
+from werkzeug.utils import secure_filename
+from flask import current_app
+from app.models.empresa_model import EmpresaModel
+
+class EmpresaService:
+   @staticmethod
+   def _extension_permitida(filename: str) -> bool:
+       return '.' in filename and \
+              filename.rsplit('.', 1)[1].lower() in current_app.config['ALLOWED_EXTENSIONS']
+
+   @staticmethod
+   def validar_datos(datos: dict) -> list:
+       errores = []
+       if not datos.get('nombre', '').strip():
+           errores.append("El nombre de la cerrajería es obligatorio.")
+       if not datos.get('nif_cif', '').strip():
+           errores.append("El NIF/CIF es obligatorio.")
+       if not datos.get('direccion', '').strip():
+           errores.append("La dirección es obligatoria.")
+       if not datos.get('telefono', '').strip():
+           errores.append("El teléfono es obligatorio.")
+       
+       email = datos.get('email', '').strip()
+       if not email or not re.match(r'^[^@]+@[^@]+\.[^@]+$', email):
+           errores.append("Debe ingresar un correo electrónico válido.")
+       return errores
+
+   @staticmethod
+   def procesar_actualizacion(datos: dict, archivo_logo):
+       errores = EmpresaService.validar_datos(datos)
+       logo_rel_path = None
+
+       if archivo_logo and archivo_logo.filename != '':
+           if not EmpresaService._extension_permitida(archivo_logo.filename):
+               errores.append("Formato de logotipo no permitido. Use PNG, JPG, JPEG o WEBP.")
+           else:
+               os.makedirs(current_app.config['UPLOAD_FOLDER'], exist_ok=True)
+               filename = secure_filename(f"logo_{archivo_logo.filename}")
+               ruta_absoluta = os.path.join(current_app.config['UPLOAD_FOLDER'], filename)
+               archivo_logo.save(ruta_absoluta)
+               logo_rel_path = f"uploads/{filename}"
+
+       if errores:
+           return False, errores
+
+       EmpresaModel.guardar_o_actualizar(
+           nombre=datos['nombre'].strip(),
+           nif_cif=datos['nif_cif'].strip().upper(),
+           direccion=datos['direccion'].strip(),
+           telefono=datos['telefono'].strip(),
+           email=datos['email'].strip(),
+           logo_path=logo_rel_path
+       )
+       return True, []
+
+3.4. Capa de Controlador (app/controllers/)
+app/controllers/auth_controller.py (HU-01.3, HU-01.7, HU-02.2, HU-02.3, HU-02.4)
+from functools import wraps
+from flask import Blueprint, render_template, request, redirect, url_for, session, flash
+from app.services.auth_service import AuthService
+
+auth_bp = Blueprint('auth', __name__)
+
+def login_required(f):
+   """Decorador para proteger rutas privadas (HU-02.4)."""
+   @wraps(f)
+   def decorated_function(*args, **kwargs):
+       if 'user_id' not in session:
+           flash('Debe iniciar sesión para acceder a esta página.', 'warning')
+           return redirect(url_for('auth.login'))
+       return f(*args, **kwargs)
+   return decorated_function
+
+@auth_bp.route('/login', methods=['GET', 'POST'])
+def login():
+   if 'user_id' in session:
+       return redirect(url_for('empresa.configurar'))
+
+   if request.method == 'POST':
+       username = request.form.get('username', '')
+       password = request.form.get('password', '')
+
+       usuario = AuthService.autenticar_usuario(username, password)
+       if usuario:
+           session.clear()
+           session['user_id'] = usuario['id']
+           session['username'] = usuario['username']
+           session['nombre_completo'] = usuario['nombre_completo']
+           session['rol'] = usuario['rol']
+           flash(f"Bienvenido, {usuario['nombre_completo']}.", 'success')
+           return redirect(url_for('empresa.configurar'))
+       else:
+           flash('Credenciales inválidas o usuario inactivo.', 'danger')
+
+   return render_template('auth/login.html')
+
+@auth_bp.route('/logout')
+def logout():
+   """Cierra la sesión y limpia las cookies de sesión (HU-02.2, HU-02.3)."""
+   session.clear()
+   flash('Sesión cerrada correctamente.', 'info')
+   return redirect(url_for('auth.login'))
+
+app/controllers/empresa_controller.py (HU-06.4, HU-06.5)
+from flask import Blueprint, render_template, request, redirect, url_for, flash
+from app.controllers.auth_controller import login_required
+from app.models.empresa_model import EmpresaModel
+from app.services.empresa_service import EmpresaService
+
+empresa_bp = Blueprint('empresa', __name__)
+
+@empresa_bp.route('/')
+@login_required
+def index():
+   return redirect(url_for('empresa.configurar'))
+
+@empresa_bp.route('/empresa', methods=['GET', 'POST'])
+@login_required
+def configurar():
+   if request.method == 'POST':
+       archivo_logo = request.files.get('logo')
+       exito, errores = EmpresaService.procesar_actualizacion(request.form, archivo_logo)
+       
+       if exito:
+           flash('Datos de la cerrajería actualizados correctamente.', 'success')
+           return redirect(url_for('empresa.configurar'))
+       else:
+           for error in errores:
+               flash(error, 'danger')
+
+   datos_empresa = EmpresaModel.obtener_datos()
+   return render_template('empresa/empresa.html', empresa=datos_empresa)
+
+3.5. Application Factory y Prevención de Caché (app/__init__.py, run.py)
+Un detalle crítico en la prueba funcional de HU-02 ("que el botón 'Atrás' del navegador no permita reingresar tras el logout") es deshabilitar la caché del navegador en las respuestas HTTP mediante @app.after_request.
+app/__init__.py
+from flask import Flask, render_template
+from app.config import Config
+from app.database.connection import close_db, init_db
+from app.models.empresa_model import EmpresaModel
+
+def create_app(config_class=Config):
+   app = Flask(__name__)
+   app.config.from_object(config_class)
+
+   # Registrar cierre automático de BD
+   app.teardown_appcontext(close_db)
+
+   # Context Processor para inyectar datos de empresa en TODAS las vistas (HU-07.2, HU-07.3)
+   @app.context_processor
+   def inject_empresa():
+       try:
+           empresa = EmpresaModel.obtener_datos()
+       except Exception:
+           empresa = None
+       return dict(empresa_global=empresa)
+
+   # Evitar caché del navegador para proteger rutas tras logout (HU-02.5)
+   @app.after_request
+   def add_no_cache_headers(response):
+       response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, post-check=0, pre-check=0, max-age=0'
+       response.headers['Pragma'] = 'no-cache'
+       response.headers['Expires'] = '-1'
+       return response
+
+   # Registrar Blueprints
+   from app.controllers.auth_controller import auth_bp
+   from app.controllers.empresa_controller import empresa_bp
+   app.register_blueprint(auth_bp)
+   app.register_blueprint(empresa_bp)
+
+   # Manejo de errores HTTP (T11)
+   @app.errorhandler(404)
+   def page_not_found(e):
+       return render_template('errors/404.html'), 404
+
+   @app.errorhandler(500)
+   def internal_server_error(e):
+       return render_template('errors/500.html'), 500
+
+   # Inicializar BD si no existe
+   with app.app_context():
+       init_db()
+
+   return app
+
+run.py
+from app import create_app
+
+app = create_app()
+
+if __name__ == '__main__':
+   app.run(debug=True)
+
+3.6. Capa de Vista (app/templates/ y app/static/css/styles.css)
+app/templates/base.html (T09, T10, HU-02.1, HU-07.1, HU-07.3)
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>{% block title %}LockAgenda - Gestión de Cerrajería{% endblock %}</title>
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+   <!-- Encabezado corporativo dinámico (HU-07) -->
+   <header class="top-header">
+       <div class="brand-info">
+           {% if empresa_global and empresa_global.logo_path %}
+               <img src="{{ url_for('static', filename=empresa_global.logo_path) }}" alt="Logo Empresa" class="company-logo">
+           {% endif %}
+           <div>
+               <h1>{{ empresa_global.nombre if empresa_global else 'LockAgenda Cerrajería' }}</h1>
+               {% if empresa_global %}
+                   <small>CIF/NIF: {{ empresa_global.nif_cif }} | Tel: {{ empresa_global.telefono }} | {{ empresa_global.direccion }}</small>
+               {% else %}
+                   <small>Sistema de Gestión Integral — Configure los datos de su empresa</small>
+               {% endif %}
+           </div>
+       </div>
+
+       {% if session.get('user_id') %}
+       <div class="user-controls">
+           <span>Hola, <strong>{{ session.get('nombre_completo') }}</strong></span>
+           <a href="{{ url_for('auth.logout') }}" class="btn btn-danger btn-sm">Salir</a>
+       </div>
+       {% endif %}
+   </header>
+
+   <!-- Menú de navegación (T10) -->
+   {% if session.get('user_id') %}
+   <nav class="navbar">
+       <ul>
+           <li><a href="{{ url_for('empresa.configurar') }}">Configuración de Empresa</a></li>
+           <!-- Futuros módulos del Sprint 2: Clientes, Órdenes, Reportes -->
+       </ul>
+   </nav>
+   {% endif %}
+
+   <!-- Mensajes Flash -->
+   <main class="container">
+       {% with messages = get_flashed_messages(with_categories=true) %}
+           {% if messages %}
+               {% for category, message in messages %}
+                   <div class="alert alert-{{ category }}">{{ message }}</div>
+               {% endfor %}
+           {% endif %}
+       {% endwith %}
+
+       {% block content %}{% endblock %}
+   </main>
+</body>
+</html>
+
+app/templates/auth/login.html (HU-01.1, HU-01.2)
+{% extends 'base.html' %}
+{% block title %}Iniciar Sesión - LockAgenda{% endblock %}
+
+{% block content %}
+<div class="card login-card">
+   <h2>Acceso al Sistema</h2>
+   <form method="POST" action="{{ url_for('auth.login') }}">
+       <div class="form-group">
+           <label for="username">Usuario</label>
+           <input type="text" id="username" name="username" required autofocus>
+       </div>
+       <div class="form-group">
+           <label for="password">Contraseña</label>
+           <input type="password" id="password" name="password" required>
+       </div>
+       <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
+   </form>
+</div>
+{% endblock %}
+
+app/templates/empresa/empresa.html (HU-06.2, HU-06.3)
+{% extends 'base.html' %}
+{% block title %}Configurar Empresa - LockAgenda{% endblock %}
+
+{% block content %}
+<div class="card">
+   <h2>Datos Fiscales y de Contacto de la Cerrajería</h2>
+   <form method="POST" action="{{ url_for('empresa.configurar') }}" enctype="multipart/form-data">
+       <div class="form-group">
+           <label for="nombre">Nombre / Razón Social *</label>
+           <input type="text" id="nombre" name="nombre" value="{{ empresa.nombre if empresa else '' }}" required>
+       </div>
+
+       <div class="form-group">
+           <label for="nif_cif">NIF / CIF *</label>
+           <input type="text" id="nif_cif" name="nif_cif" value="{{ empresa.nif_cif if empresa else '' }}" required>
+       </div>
+
+       <div class="form-group">
+           <label for="direccion">Dirección Física *</label>
+           <input type="text" id="direccion" name="direccion" value="{{ empresa.direccion if empresa else '' }}" required>
+       </div>
+
+       <div class="form-group">
+           <label for="telefono">Teléfono de Contacto *</label>
+           <input type="text" id="telefono" name="telefono" value="{{ empresa.telefono if empresa else '' }}" required>
+       </div>
+
+       <div class="form-group">
+           <label for="email">Correo Electrónico *</label>
+           <input type="email" id="email" name="email" value="{{ empresa.email if empresa else '' }}" required>
+       </div>
+
+       <div class="form-group">
+           <label for="logo">Logotipo de la Empresa (PNG, JPG, WEBP)</label>
+           <input type="file" id="logo" name="logo" accept=".png,.jpg,.jpeg,.webp">
+           {% if empresa and empresa.logo_path %}
+               <p class="help-text">Logotipo actual cargado:</p>
+               <img src="{{ url_for('static', filename=empresa.logo_path) }}" alt="Logo actual" class="preview-logo">
+           {% endif %}
+       </div>
+
+       <button type="submit" class="btn btn-primary">Guardar Configuración</button>
+   </form>
+</div>
+{% endblock %}
+
+app/templates/errors/404.html y 500.html (T11)
+<!-- app/templates/errors/404.html -->
+{% extends 'base.html' %}
+{% block title %}Página no encontrada (404){% endblock %}
+{% block content %}
+<div class="card text-center">
+   <h2>Error 404 - Página no encontrada</h2>
+   <p>La ruta solicitada no existe en LockAgenda.</p>
+   <a href="{{ url_for('empresa.configurar') }}" class="btn btn-primary">Volver al inicio</a>
+</div>
+{% endblock %}
+
+<!-- app/templates/errors/500.html -->
+{% extends 'base.html' %}
+{% block title %}Error del servidor (500){% endblock %}
+{% block content %}
+<div class="card text-center">
+   <h2>Error 500 - Error Interno del Servidor</h2>
+   <p>Ocurrió un problema inesperado. Por favor, inténtelo de nuevo más tarde.</p>
+   <a href="{{ url_for('empresa.configurar') }}" class="btn btn-primary">Volver al inicio</a>
+</div>
+{% endblock %}
+
+app/static/css/styles.css
+:root {
+   --primary: #1e3a8a;
+   --danger: #dc2626;
+   --bg: #f3f4f6;
+   --text: #1f2937;
+}
+body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; }
+.top-header { background: var(--primary); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+.brand-info { display: flex; align-items: center; gap: 1rem; }
+.company-logo { height: 50px; width: auto; background: white; padding: 4px; border-radius: 4px; }
+.preview-logo { height: 60px; margin-top: 8px; border: 1px solid #ccc; padding: 4px; }
+.navbar { background: #172554; padding: 0.5rem 2rem; }
+.navbar ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; }
+.navbar a { color: #e5e7eb; text-decoration: none; font-weight: 500; }
+.container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+.card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+.login-card { max-width: 400px; margin: 3rem auto; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; margin-bottom: 0.4rem; font-weight: 600; }
+.form-group input { width: 100%; padding: 0.6rem; border: 1px solid #d1d5db; border-radius: 4px; box-sizing: border-box; }
+.btn { padding: 0.6rem 1.2rem; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; font-weight: 600; }
+.btn-primary { background: var(--primary); color: white; }
+.btn-danger { background: var(--danger); color: white; }
+.btn-sm { padding: 0.35rem 0.75rem; font-size: 0.875rem; }
+.btn-block { width: 100%; }
+.alert { padding: 0.75rem 1rem; border-radius: 4px; margin-bottom: 1rem; }
+.alert-success { background: #dcfce7; color: #166534; }
+.alert-danger { background: #fee2e2; color: #991b1b; }
+.alert-warning { background: #fef3c7; color: #92400e; }
+.alert-info { background: #dbeafe; color: #1e40af; }
+
+4. Suite de Pruebas Automatizadas con Pytest (T12, HU-01.8, HU-02.6, HU-06.8, HU-07.4)
+tests/conftest.py
+import pytest
+from app import create_app
+from app.config import TestConfig
+
+@pytest.fixture
+def app():
+   app = create_app(TestConfig)
+   yield app
+
+@pytest.fixture
+def client(app):
+   return app.test_client()
+
+tests/test_auth.py
+def test_acceso_protegido_sin_sesion(client):
+   """HU-02.4: Impide acceso a rutas privadas sin estar autenticado."""
+   response = client.get('/empresa', follow_redirects=True)
+   assert b'Debe iniciar sesi' in response.data
+
+def test_login_exitoso_y_fallido(client):
+   """HU-01.8: Prueba credenciales correctas e incorrectas."""
+   # Login fallido
+   resp_fail = client.post('/login', data={'username': 'admin', 'password': 'wrong'}, follow_redirects=True)
+   assert b'Credenciales inv' in resp_fail.data
+
+   # Login correcto
+   resp_ok = client.post('/login', data={'username': 'admin', 'password': 'admin123'}, follow_redirects=True)
+   assert b'Datos Fiscales y de Contacto' in resp_ok.data
+
+def test_logout_y_no_cache(client):
+   """HU-02.6: Verifica cierre de sesión y cabeceras anti-caché."""
+   client.post('/login', data={'username': 'admin', 'password': 'admin123'})
+   resp_logout = client.get('/logout', follow_redirects=True)
+   assert b'Sesi\xc3\xb3n cerrada correctamente' in resp_logout.data
+   assert 'no-store' in resp_logout.headers.get('Cache-Control', '')
+
+   # Intentar volver a entrar tras logout
+   resp_after = client.get('/empresa', follow_redirects=True)
+   assert b'Acceso al Sistema' in resp_after.data
+
+tests/test_empresa.py
+import io
+
+def test_guardar_y_visualizar_empresa(client):
+   """HU-06.8 & HU-07.4: Guarda datos + logo y verifica que aparecen en el encabezado."""
+   client.post('/login', data={'username': 'admin', 'password': 'admin123'})
+
+   data = {
+       'nombre': 'Cerrajería Seguridad Total',
+       'nif_cif': 'B12345678',
+       'direccion': 'Av. Principal 123',
+       'telefono': '600123456',
+       'email': 'contacto@seguridadtotal.es',
+       'logo': (io.BytesIO(b"fake-image-bytes"), 'mi_logo.png')
+   }
+
+   resp = client.post('/empresa', data=data, content_type='multipart/form-data', follow_redirects=True)
+   assert b'Datos de la cerrajer\xc3\xada actualizados correctamente' in resp.data
+   # Verifica visualización en el header global (HU-07)
+   assert b'Cerrajer\xc3\xada Seguridad Total' in resp.data
+   assert b'B12345678' in resp.data
+
+5. Documentación de Instalación y Ejecución (README.md - T13)
+# LockAgenda - Sistema de Gestión para Cerrajería (Sprint 1)
+
+Aplicación web desarrollada en Python con **Flask** y **SQLite** bajo arquitectura **MVC por capas**.
+
+## Requisitos previos
+- Python 3.10 o superior
+- Git
+
+## Instalación y ejecución local
+1. Clonar el repositorio:
+  ```bash
+  git clone [https://github.com/leandroferreyra24/LockAgenda.git](https://github.com/leandroferreyra24/LockAgenda.git)
+  cd LockAgenda
+
+2. Crear y activar el entorno virtual:
+python -m venv venv
+# En Windows:
+venv\Scripts\activate
+# En Linux/Mac:
+source venv/bin/activate
+
+3. Instalar dependencias:
+pip install -r requirements.txt
+
+4. Ejecutar la aplicación:
+python run.py
+
+Acceder en el navegador a http://127.0.0.1:5000.
+   * Usuario por defecto: admin
+   * Contraseña por defecto: admin123
+Ejecución de pruebas automatizadas
+pytest -v
+
+¿Te gustaría que prepare también la estructura de ramas de Git (`main`, `develop`, `feature/HU-01`, etc.) o algún diagrama UML de secuencia para añadir a la memoria académica del proyecto?
+
+________________

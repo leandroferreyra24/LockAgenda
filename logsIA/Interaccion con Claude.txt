@@ -1,0 +1,42 @@
+PDF
+
+Teniendo en cuenta esta planificación de tareas para el desarrollo de un proyecto de software y considerando el rol de un estudiante de ingeniería informatica.
+Realiza las tareas y genera el código necesario para completarlas. Se debe respetar las arquitectura MVC con la separacion por capas de las funcionalidades
+
+Voy a construir el proyecto completo, probarlo y entregártelo empaquetado. Primero compruebo qué hay disponible en el entorno.
+
+He implementado todo el Sprint 1 (T01–T13, HU-01, HU-02, HU-06 y HU-07) en el proyecto LockAgenda_Sprint1.zip. Las 30 pruebas pasan, pero no las ejecuté con pytest real porque no había red para instalarlo. Las corrí con un runner mínimo propio, así que conviene que lances pytest -v en tu equipo.
+
+Cómo ejecutarlo
+bash
+pip install -r requirements.txt
+python init_db.py      # crea la BD y el usuario admin / admin1234
+python run.py          # http://127.0.0.1:5000
+pytest -v
+
+Cambia la contraseña inicial de admin y define SECRET_KEY antes de usarlo fuera de local.
+
+Arquitectura MVC por capas
+Modelos (app/models): solo SQL y SQLite. Incluyen schema.sql, database.py, usuario.py y empresa.py.
+Servicios (app/services): las reglas de negocio, como el hash de contraseñas, la validación y el guardado del logo.
+Controladores (app/controllers): rutas Flask (blueprints) que solo llaman a los servicios y renderizan.
+Vistas (app/views/templates): plantillas Jinja2, con base, cabecera de empresa y menú como parciales.
+Utilidades (app/utils): decoradores login_required y admin_required, validadores, manejo de errores y CSRF.
+
+El flujo es siempre Controlador → Servicio → Modelo, y el controlador no escribe SQL.
+
+Qué cubre cada historia
+HU-01: login con contraseñas hasheadas y mensaje de error genérico, que no revela si el usuario existe.
+HU-02: logout por POST con token CSRF y cabeceras no-store, de modo que el botón «Atrás» no deja ver páginas privadas. Las páginas privadas están protegidas.
+HU-06: formulario de empresa solo para administradores. Valida CIF/NIF, código postal, teléfono y email. El logo se comprueba por extensión y por su firma binaria real, con límite de 2 MB.
+HU-07: los datos de la empresa se muestran en el encabezado de todas las páginas y en /empresa/.
+
+También están los documentos de las tareas T04–T06 en docs/ (arquitectura MVC, diagrama ER, diccionario de datos), una tabla de trazabilidad tarea → archivo y el README.md de instalación (T13).
+
+Incoherencias del documento de planificación
+Duración: pone «2 semanas (10 días hábiles)», pero del 11/11 al 30/11 son unos 14 días hábiles.
+Código de la historia: en la tabla 4.3 aparece «HU-17» donde debería ser HU-07.
+Título de la tabla: la tabla 4.3 se titula «Tabla 1. Tareas técnicas del sprint 2».
+Informes: HU-06 y HU-07 hablan de comprobar los datos «en reportes», que no existen en este sprint. Lo adapté al encabezado de la interfaz.
+
+Si quieres, el siguiente paso puede ser preparar los commits por tarea para tu repositorio de GitHub.

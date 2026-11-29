@@ -1,0 +1,4044 @@
+
+47GIIN - Modelo para presentación de proyectos - Ferreyra Leandro.r00(1).pdf
+PDF
+Teniendo en cuenta la siguiente propuesta de desarrollo de software y el siguiente product backlog:
+ÉPICA 1: Gestión de Identidad y Acceso
+ID	HU-01
+Nombre 	Inicio de Sesión
+Descripción	Como Usuario, quiero autenticarme con mis credenciales para acceder al sistema.
+Importancia	Alta
+Puntos de Historia	3
+Como probarla	Prueba Funcional: Ingresar credenciales correctas (accede), incorrectas (error).
+Categoría	Funcionalidad
+
+ID	HU-02
+Nombre 	Cierre de Sesión
+Descripción	Como Usuario, quiero cerrar sesión para proteger mi cuenta.
+Importancia	Alta
+Puntos de Historia	3
+Como probarla	Prueba Funcional: Hacer clic en "Salir", verificar redirección al login y que el botón "Atrás" del navegador no permita reingresar.
+Categoría	Funcionalidad
+
+ID	HU-03
+Nombre 	CRUD de Usuarios
+Descripción	Como Administrador, quiero crear, editar y dar de baja usuarios para controlar quién opera el sistema.
+Importancia	Alta
+Puntos de Historia	5
+Como probarla	Prueba Funcional: Crear usuario (verificar en BD), editar email (verificar cambio), dar de baja (verificar que no puede loguearse pero el registro persiste).
+Categoría	Funcionalidad
+
+ID	HU-04
+Nombre 	Gestión de Perfiles y Permisos
+Descripción	Como Administrador, quiero crear perfiles funcionales y asignar permisos específicos por módulo para controlar el acceso de los Usuarios.
+Importancia	Alta
+Puntos de Historia	5
+Como probarla	Revisión de Diseño: Validar diagrama ER (relación N:M), diccionario de datos y mockup de la matriz de permisos).
+Categoría	Funcionalidad
+
+ID	HU-05
+Nombre 	Asignación de Perfil a Usuario
+Descripción	Como Administrador, quiero asignar un perfil a un Usuario para que herede sus permisos automáticamente.
+Importancia	Alta
+Puntos de Historia	2
+Como probarla	Revisión de Diseño: Verificar en el mockup del formulario de usuario la existencia del combo de perfiles y la lógica de herencia documentada.
+Categoría	Funcionalidad
+
+ÉPICA 2: Configuración de la Organización
+ID	HU-06
+Nombre 	Configurar Empresa
+Descripción	Como Administrador, quiero registrar los datos fiscales y de contacto de la cerrajería para que aparezcan en reportes.
+Importancia	Alta
+Puntos de Historia	3
+Como probarla	Prueba Funcional: Guardar datos, subir logo, generar un reporte y comprobar que los datos aparecen en el encabezado.
+Categoría	Funcionalidad
+
+ID	HU-07
+Nombre 	Visualizar Datos de la Empresa
+Descripción	Como Usuario, quiero ver los datos de la empresa en la interfaz para confirmar el contexto.
+Importancia	Baja
+Puntos de Historia	1
+Como probarla	Prueba Funcional: Verificar que el encabezado muestra los datos cargados en HU-06 en los reportes.
+Categoría	Funcionalidad
+
+ÉPICA 3: Gestión de Clientes y Vehículos
+ID	HU-08
+Nombre 	CRUD de Clientes
+Descripción	Como Usuario, quiero registrar y editar clientes (nombre, teléfono, email) para mantener la base de datos.
+Importancia	Alta
+Puntos de Historia	5
+Como probarla	Revisión de Diseño: Validar diccionario de datos de la tabla Clientes y mockups de pantalla de listado y formulario de alta.
+Categoría	Funcionalidad
+
+ID	HU-09
+Nombre 	Gestión de Vehículos
+Descripción	Como Usuario, quiero asociar vehículos (marca, modelo, año, matricula) a un cliente.
+Importancia	Media
+Puntos de Historia	3
+Como probarla	Revisión de Diseño: Validar diagrama ER (FK Cliente-Vehículo) y mockup de la ficha del cliente mostrando la sección de vehículos asociados.
+Categoría	Funcionalidad
+
+ID	HU-10
+Nombre 	Historial de Cliente
+Descripción	Como Usuario, quiero ver los trabajos previos de un cliente para tener contexto.
+Importancia	Media
+Puntos de Historia	2
+Como probarla	Revisión de Diseño: Verificar el query SQL documentado y el mockup de la pestaña de historial con datos de ejemplo.
+Categoría	Funcionalidad
+
+ÉPICA 4: Inventario de Insumos y Repuestos 
+ID	HU-11
+Nombre 	CRUD de Insumos
+Descripción	Como Usuario, quiero gestionar el catálogo de insumos (carcasas, chips, llaves) con precios y stock.
+Importancia	Alta
+Puntos de Historia	5
+Como probarla	Prueba Funcional: Crear insumo, editar precio, listar y eliminar.
+Categoría	Funcionalidad
+
+ID	HU-12
+Nombre 	CRUD de Categorías
+Descripción	Como Usuario, quiero clasificar los insumos por categorías para organizar el inventario.
+Importancia	Baja
+Puntos de Historia	2
+Como probarla	Prueba Funcional: Crear categoría, asignarla a un insumo (verificar FK), editar nombre de categoría y verificar que se refleja en el insumo.
+Categoría	Funcionalidad
+
+
+ID	HU-13
+Nombre 	Ajuste de Inventario
+Descripción	Como Usuario, quiero registrar entradas manuales de stock para actualizar existencias.
+Importancia	Alta
+Puntos de Historia	3
+Como probarla	Revisión de Diseño: Validar diccionario de datos de la tabla Movimientos y mockup del formulario de ajuste de stock.
+Categoría	Funcionalidad
+
+ÉPICA 5: Agenda Electrónica y Automatización 
+ID	HU-14
+Nombre 	Catálogo de Servicios
+Descripción	Como Usuario, quiero definir servicios predefinidos con tarifas para agilizar la asignación de los mismos en la agenda.
+Importancia	Alta
+Puntos de Historia	2
+Como probarla	Revisión de Diseño: Validar diccionario de datos de la tabla Servicios y mockup de la pantalla de gestión de servicios.
+Categoría	Funcionalidad
+
+ID	HU-15
+Nombre 	Agendar Cita
+Descripción	Como Usuario, quiero crear una cita (fecha, hora, cliente, servicio) para organizar el trabajo.
+Importancia	Alta
+Puntos de Historia	5
+Como probarla	Prueba Funcional: Agendar cita, intentar agendar otra en el mismo horario, verificar existencia en agenda.
+Categoría	Funcionalidad
+
+ID	HU-16
+Nombre 	Asignar Insumos a Cita
+Descripción	Como Usuario, quiero seleccionar los insumos necesarios para una cita para preparar el material.
+Importancia	Alta
+Puntos de Historia	5
+Como probarla	Prueba Funcional: Asignar insumo con stock suficiente (éxito), intentar asignar insumo sin stock (debe mostrar error y no permitir guardar).
+Categoría	Funcionalidad
+
+ID	HU-17
+Nombre 	Reprogramar/Cancelar Cita
+Descripción	Como Usuario, quiero modificar fecha/hora o cancelar una cita para gestionar imprevistos.
+Importancia	Media
+Puntos de Historia	3
+Como probarla	Revisión de Diseño: Validar diagrama de flujo de cancelación y mockup del modal de confirmación.
+Categoría	Funcionalidad
+
+ID	HU-18
+9Nombre 	Finalizar Trabajo
+Descripción	Como Usuario, quiero marcar una cita como "Finalizada" para cerrar el ciclo.
+Importancia	Alta
+Puntos de Historia	5
+Como probarla	Prueba Funcional: Cambiar estado a "Finalizado" y verificar en BD que el stock del insumo asignado disminuyó correctamente.
+Categoría	Funcionalidad
+
+ID	HU-19
+Nombre 	Proceso Automático de Reserva
+Descripción	Como Sistema, quiero reservar insumos al agendar una cita para evitar sobreventa.
+Importancia	Alta
+Puntos de Historia	8
+Como probarla	Prueba Unitaria: Ejecutar script que simula la cita y verificar que el campo stock_reservado aumentó en la BD.
+Categoría	Funcionalidad
+
+ID	HU-20
+Nombre 	Proceso Automático de Descuento
+Descripción	Como Sistema, quiero descontar insumos del stock real al finalizar el trabajo.
+Importancia	Alta
+Puntos de Historia	8
+Como probarla	Prueba Unitaria: Ejecutar script que simula finalización y verificar que stock_actual disminuyó y stock_reservado volvió a 0.
+Categoría	Funcionalidad
+
+ÉPICA 6: Reportes y Estadísticas 
+ID	HU-21
+Nombre 	Reporte de Trabajos por Fecha
+Descripción	Como Usuario, quiero ver los trabajos realizados en un rango de fechas para analizar productividad.
+Importancia	Media
+Puntos de Historia	5
+Como probarla	Prueba Funcional: Generar reporte con rango de fechas y exportar.
+Categoría	Funcionalidad
+
+ID	HU-22
+Nombre 	Reporte de Consumo de Insumos
+Descripción	Como Usuario, quiero ver los insumos usados en un período para saber qué repuestos rotan más.
+Importancia	Media
+Puntos de Historia	5
+Como probarla	Prueba Funcional: Generar reporte y exportar.
+Categoría	Funcionalidad
+ID	HU-23
+Nombre 	Panel de Estadísticas
+Descripción	Como Usuario, quiero ver gráficos de servicios más solicitados e insumos de mayor rotación.
+Importancia	Media
+Puntos de Historia	3
+Como probarla	Prueba Funcional: Verificar que el gráfico se renderiza y que los datos del Top 5 coinciden con una consulta SQL manual a la BD.
+Categoría	Funcionalidad
+
+ÉPICA 7: Auditoría y Backups
+ID	HU-24
+Nombre 	Registro de Auditoría (Logs)
+Descripción	Como Sistema, quiero registrar automáticamente acciones críticas (login, cambios de stock, bajas) para trazabilidad.
+Importancia	Alta
+Puntos de Historia	3
+Como probarla	
+Categoría	Funcionalidad
+
+ID	HU-25
+Nombre 	Consulta de Logs
+Descripción	Como Administrador, quiero filtrar los logs por usuario o fecha para investigar incidentes.
+Importancia	Media
+Puntos de Historia	2
+Como probarla	Revisión de Diseño: Validar mockup de la pantalla de logs y query SQL de filtrado por usuario/fecha.
+Categoría	Funcionalidad
+
+ID	HU-26
+Nombre 	Backup Manual
+Descripción	Como Administrador, quiero ejecutar un backup de la BD SQLite para prevenir pérdida de datos.
+Importancia	Alta
+Puntos de Historia	2
+Como probarla	Revisión de Diseño: Validar pseudocódigo del script de backup y mockup del botón en la interfaz de administración.
+Categoría	Funcionalidad
+
+Considerando que soy un estudiante de ingenieria de software realizando una actividad para completar su grado.
+Realiza la division de las historias de usuario en los 5 sprints detallados en el documento y adiciona las tareas que sean necesarias para completar el desarrollo tecnico del proyecto y su correcto diseño al 100% considerando que solo se debera programar lo indicado en el apartado del documento. 
+Se lo mas claro, redundante y explicativo posible como para que pueda realziarlo una persona sin ningun tipo de conocimiento y realzia todas las preguntas que consideres antes de comenzar.
+…
+Planificación completa de los 5 sprints de LockAgenda
+Voy a plantear el desarrollo como si fuera tu primer proyecto real de ingeniería de software, sin presuponer que conoces Flask, arquitectura MVC, desarrollo web, Git, pruebas automatizadas o diseño de bases de datos.
+
+El objetivo es que tengas una planificación que puedas seguir paso a paso, que puedas justificar académicamente y que no te obligue a desarrollar funcionalidades que tu propia propuesta establece que quedan fuera del alcance de la programación.
+
+Hay una decisión especialmente importante: no vamos a desarrollar los 26 requisitos del Product Backlog como si todos tuvieran que convertirse en funcionalidades programadas. El documento de propuesta establece expresamente que solo debe programarse aproximadamente el 20 % del proyecto y especifica qué módulos deben implementarse.
+
+Por tanto, distinguiremos tres cosas:
+
+Diseño: diagramas, modelos de datos, arquitectura, mockups, flujos y documentación de las funcionalidades.
+
+Programación: implementación real en Python, Flask, HTML, CSS y SQLite de los módulos expresamente seleccionados.
+
+Validación: pruebas funcionales, unitarias y comprobaciones de integración para demostrar que lo programado funciona.
+
+La planificación respetará los cinco sprints de 14 días establecidos en tu documento, con una pequeña particularidad: el primer sprint tiene una duración de 19 días según las fechas de planificación originales.
+
+1. Análisis inicial del proyecto y decisiones de arquitectura
+1.1. Qué producto vamos a desarrollar
+El producto se denomina LockAgenda: Sistema de Gestión e Inventario para Cerrajerías.
+
+Su objetivo principal es desarrollar una aplicación web que permita gestionar los trabajos técnicos de una cerrajería, organizar las citas con los clientes y controlar los materiales necesarios para realizar cada trabajo.
+
+El sistema debe permitir:
+
+Gestionar el acceso de los usuarios.
+
+Configurar los datos generales de la empresa.
+
+Administrar un inventario de insumos y repuestos.
+
+Gestionar una agenda de trabajos técnicos.
+
+Asociar materiales a las citas.
+
+Reservar automáticamente los materiales necesarios.
+
+Descontar el inventario cuando se finaliza un trabajo.
+
+Consultar reportes de trabajos e insumos utilizados.
+
+Visualizar estadísticas básicas.
+
+Según el documento de propuesta, páginas 2 a 7, quedan fuera del alcance el punto de venta, la integración con máquinas de copiado de llaves y la carga automática de las ventas realizadas en mostrador. Por tanto, no desarrollaremos esas funcionalidades.
+
+1.2. Qué funcionalidades vamos a programar realmente
+Esta es la parte más importante para evitar que el proyecto se vuelva demasiado grande.
+
+En la página 7 del documento aparece expresamente el apartado Módulos a programar, donde se identifican los siguientes desarrollos:
+
+Módulo
+
+Programación prevista
+
+Datos de la organización
+
+CRUD de datos de la empresa
+
+Inventario
+
+CRUD de insumos y existencias
+
+Agenda y automatización
+
+Gestión de citas, asignación de materiales y procesos automáticos de reserva y descuento
+
+Autenticación
+
+Inicio de sesión y control de acceso por perfil
+
+Reportes
+
+Reporte de trabajos y reporte de consumo de insumos
+
+Estadísticas
+
+Panel con servicios más utilizados
+
+Esto significa que no es necesario desarrollar completamente todas las funcionalidades descritas en las 26 historias de usuario.
+
+Por ejemplo, podemos diseñar la gestión de perfiles y permisos, pero no necesitamos construir un sistema avanzado de administración de permisos dinámicos si no está incluido en el apartado de programación seleccionado.
+
+Clasificación de las historias de usuario
+Propongo utilizar esta clasificación:
+
+Historia
+
+Tratamiento
+
+HU-01 Inicio de sesión
+
+Programar
+
+HU-02 Cierre de sesión
+
+Programar
+
+HU-03 CRUD de usuarios
+
+Diseño y alcance mínimo necesario para autenticación
+
+HU-04 Perfiles y permisos
+
+Diseño; implementar únicamente el control básico por perfil
+
+HU-05 Asignación de perfil
+
+Diseño y asignación básica necesaria
+
+HU-06 Configurar empresa
+
+Programar
+
+HU-07 Visualizar datos empresa
+
+Programar
+
+HU-08 CRUD de clientes
+
+Diseño; implementar las operaciones mínimas necesarias para la agenda
+
+HU-09 Gestión de vehículos
+
+Diseño
+
+HU-10 Historial de clientes
+
+Diseño
+
+HU-11 CRUD de insumos
+
+Programar
+
+HU-12 CRUD de categorías
+
+Diseño; implementar la estructura necesaria para clasificar insumos si se incorpora al inventario
+
+HU-13 Ajuste de inventario
+
+Programar
+
+HU-14 Catálogo de servicios
+
+Programar
+
+HU-15 Agendar cita
+
+Programar
+
+HU-16 Asignar insumos a cita
+
+Programar
+
+HU-17 Reprogramar/cancelar cita
+
+Programar
+
+HU-18 Finalizar trabajo
+
+Programar
+
+HU-19 Reserva automática
+
+Programar
+
+HU-20 Descuento automático
+
+Programar
+
+HU-21 Reporte de trabajos
+
+Programar
+
+HU-22 Reporte de consumo
+
+Programar
+
+HU-23 Panel de estadísticas
+
+Programar
+
+HU-24 Registro de auditoría
+
+Diseño; implementación no prioritaria y fuera del alcance programado
+
+HU-25 Consulta de logs
+
+Diseño
+
+HU-26 Backup manual
+
+Diseño
+
+Una aclaración importante: hay funcionalidades que no están seleccionadas expresamente para su programación, pero que son dependencias de otras funcionalidades. Por ejemplo, una cita necesita estar relacionada con un cliente. Por ello, debemos desarrollar una gestión mínima de clientes que permita registrar, consultar y seleccionar clientes, aunque no construyamos todo el módulo de clientes previsto en el Product Backlog.
+
+Lo mismo sucede con los usuarios: para poder iniciar sesión y controlar los accesos necesitamos almacenar usuarios y perfiles, aunque no implementemos una administración avanzada de permisos.
+
+Esta distinción permite respetar el alcance del proyecto sin construir una aplicación que no pueda funcionar.
+
+1.3. Arquitectura recomendada: monolito modular con MVC
+Tu propuesta original establece:
+
+Python 3.12.
+
+HTML5.
+
+CSS3.
+
+Flask.
+
+SQLite.
+
+Arquitectura en capas (Modelo-Vista-Controlador).
+
+
+No recomiendo utilizar microservicios para este proyecto.
+
+Utilizaremos un monolito modular: una sola aplicación Flask, una sola base de datos SQLite y diferentes módulos internos que estarán separados y organizados.
+
+Arquitectura general de LockAgenda
+
+CAPA DE PRESENTACIÓN
+
+HTML5 · CSS3 · Formularios · Tablas · Agenda · Gráficos
+
+CAPA DE CONTROLADORES (FLASK)
+
+Recibe solicitudes, valida formularios y coordina las operaciones
+
+CAPA DE LÓGICA DE NEGOCIO
+
+Reservas · Descuentos · Citas · Inventario · Validaciones · Reportes
+
+CAPA DE DATOS
+
+Modelos · Consultas SQL · SQLite
+
+lockagenda.db
+
+Una única aplicación, con módulos independientes internamente.
+
+¿Qué significa cada capa?
+1. Capa de presentación
+
+Es todo lo que verá el usuario en su navegador: botones, formularios, tablas, menús, calendario y gráficos.
+
+Se desarrollará con HTML y CSS.
+
+2. Capa de controladores
+
+Es la parte de Flask que recibe las acciones del usuario.
+
+Por ejemplo, cuando un usuario pulsa el botón «Guardar insumo», Flask recibe los datos del formulario y los envía a la lógica correspondiente.
+
+3. Capa de lógica de negocio
+
+Contiene las reglas que determinan cómo debe funcionar el sistema.
+
+Por ejemplo:
+
+No permitir reservar más unidades de las disponibles.
+
+No permitir dos citas en el mismo horario si se trata del mismo técnico.
+
+Descontar los insumos al finalizar un trabajo.
+
+Liberar las reservas cuando se cancela una cita.
+
+Esta capa será especialmente importante porque contiene la funcionalidad principal del proyecto.
+
+4. Capa de datos
+
+Se encarga de guardar y recuperar la información mediante SQLite.
+
+No se deben escribir las consultas SQL directamente en todas las pantallas. Es preferible centralizar las operaciones de acceso a datos para que el proyecto sea más fácil de mantener.
+
+1.4. Herramientas que utilizaremos
+No necesitas aprender diez tecnologías diferentes. Vamos a mantener un conjunto reducido de herramientas.
+
+Herramienta
+
+Para qué se utilizará
+
+Python 3.12
+
+Programación del sistema
+
+Flask
+
+Crear la aplicación web
+
+SQLite
+
+Almacenar los datos
+
+HTML5
+
+Estructurar las páginas
+
+CSS3
+
+Diseñar la interfaz
+
+Bootstrap 5
+
+Facilitar el diseño visual
+
+VS Code
+
+Escribir y organizar el código
+
+DB Browser for SQLite
+
+Visualizar y comprobar la base de datos
+
+Git
+
+Guardar versiones del proyecto
+
+GitHub
+
+Almacenar el código
+
+draw.io
+
+Crear diagramas UML y entidad-relación
+
+pytest
+
+Ejecutar pruebas automatizadas
+
+Bootstrap es una recomendación adicional, no un requisito de tu propuesta. Permite construir formularios, tablas, menús y ventanas de confirmación sin tener que diseñar todos los elementos CSS desde cero.
+
+Organización del proyecto
+Desde el primer día conviene establecer una estructura ordenada. Esta será nuestra estructura de referencia:
+
+LockAgenda/
+│
+├── app.py
+├── config.py
+├── requirements.txt
+│
+├── database/
+│   ├── connection.py
+│   ├── schema.sql
+│   └── lockagenda.db
+│
+├── models/
+│   ├── usuario.py
+│   ├── empresa.py
+│   ├── cliente.py
+│   ├── insumo.py
+│   ├── servicio.py
+│   ├── cita.py
+│   └── movimiento.py
+│
+├── controllers/
+│   ├── auth_controller.py
+│   ├── empresa_controller.py
+│   ├── inventario_controller.py
+│   ├── agenda_controller.py
+│   └── reportes_controller.py
+│
+├── services/
+│   ├── auth_service.py
+│   ├── inventario_service.py
+│   ├── agenda_service.py
+│   ├── stock_service.py
+│   └── reportes_service.py
+│
+├── templates/
+│   ├── base.html
+│   ├── login.html
+│   ├── dashboard.html
+│   ├── empresa/
+│   ├── inventario/
+│   ├── agenda/
+│   └── reportes/
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   └── img/
+│
+└── tests/
+    ├── test_auth.py
+    ├── test_inventario.py
+    ├── test_agenda.py
+    ├── test_stock.py
+    └── test_reportes.py
+No es necesario crear todos estos archivos al principio. Los iremos creando cuando lleguemos al sprint en el que sean necesarios.
+
+Una explicación de los términos:
+
+app.py: archivo que inicia la aplicación.
+
+models: archivos que representan los datos y sus operaciones.
+
+controllers: archivos que reciben las peticiones del navegador.
+
+services: archivos que contienen las reglas de negocio.
+
+templates: páginas HTML.
+
+static: imágenes, CSS y JavaScript.
+
+database: conexión, estructura y almacenamiento de datos.
+
+tests: pruebas para comprobar que las funcionalidades funcionan correctamente.
+
+2. Diseño de la base de datos
+Antes de comenzar a programar debemos decidir qué información almacenará el sistema y cómo se relacionarán sus diferentes elementos.
+
+Esto es especialmente importante porque las historias de usuario de inventario y agenda dependen unas de otras.
+
+2.1. Tablas necesarias
+Propongo el siguiente modelo inicial de base de datos:
+
+Tabla
+
+Función
+
+Principales campos
+
+usuarios
+
+Almacenar usuarios
+
+id, nombre, email, password_hash, perfil_id, activo
+
+perfiles
+
+Definir perfiles de acceso
+
+id, nombre, descripcion
+
+empresa
+
+Datos de la cerrajería
+
+id, razon_social, nif, direccion, telefono, logo
+
+clientes
+
+Almacenar clientes
+
+id, nombre, telefono, email, direccion
+
+vehiculos
+
+Vehículos de clientes
+
+id, cliente_id, marca, modelo, año, matricula
+
+categorias
+
+Clasificar insumos
+
+id, nombre
+
+insumos
+
+Almacenar materiales
+
+id, nombre, categoria_id, precio, stock_actual, stock_reservado
+
+servicios
+
+Catálogo de servicios
+
+id, nombre, descripcion, tarifa
+
+citas
+
+Trabajos programados
+
+id, cliente_id, usuario_id, servicio_id, fecha, hora, estado
+
+cita_insumos
+
+Insumos asociados a citas
+
+id, cita_id, insumo_id, cantidad
+
+movimientos
+
+Registrar cambios de stock
+
+id, insumo_id, tipo, cantidad, fecha, cita_id
+
+logs
+
+Registro de actividad
+
+id, usuario_id, accion, fecha
+
+Esta estructura representa la base de datos lógica necesaria para las funcionalidades del proyecto. Algunas tablas, como vehiculos y logs, podrán quedar implementadas únicamente a nivel de diseño.
+
+Para los módulos que sí programaremos, estas serán las tablas fundamentales:
+
+usuarios
+
+perfiles
+
+empresa
+
+clientes
+
+categorias
+
+insumos
+
+servicios
+
+citas
+
+cita_insumos
+
+movimientos
+
+2.2. Relaciones entre las tablas
+Relaciones principales de LockAgenda
+
+PERFILES
+
+1 perfil puede asignarse a muchos usuarios
+
+USUARIOS
+
+CLIENTES
+
+1 cliente puede tener muchas citas
+
+CITAS
+
+SERVICIOS
+
+1 servicio puede utilizarse en muchas citas
+
+CITAS
+
+Una cita tiene muchos insumos y un insumo puede utilizarse en muchas citas.
+
+CITA_INSUMOS
+
+INSUMOS
+
+Los movimientos registran reservas, entradas y descuentos de inventario.
+
+MOVIMIENTOS
+
+La relación entre citas e insumos es especialmente importante.
+
+No podemos guardar varios insumos directamente en una única columna de la tabla citas. Por eso necesitamos una tabla intermedia llamada cita_insumos.
+
+Por ejemplo:
+
+Una cita puede necesitar:
+
+1 carcasa de llave.
+
+1 chip transponder.
+
+2 llaves vírgenes.
+
+La tabla cita_insumos permite registrar las cantidades correspondientes a cada cita.
+
+2.3. Una regla fundamental para el inventario
+Debemos diferenciar dos conceptos:
+
+stock_actual: unidades que existen físicamente.
+
+stock_reservado: unidades comprometidas para trabajos futuros.
+
+El stock disponible se calcula así:
+
+S
+t
+o
+c
+k
+D
+i
+s
+p
+o
+n
+i
+b
+l
+e
+=
+S
+t
+o
+c
+k
+A
+c
+t
+u
+a
+l
+−
+S
+t
+o
+c
+k
+R
+e
+s
+e
+r
+v
+a
+d
+o
+StockDisponible=StockActual−StockReservado
+Ejemplo:
+
+Concepto
+
+Cantidad
+
+Stock físico
+
+20
+
+Stock reservado
+
+6
+
+Stock disponible
+
+14
+
+Si una nueva cita necesita 5 unidades, puede reservarlas porque hay 14 disponibles.
+
+Después de reservar:
+
+Concepto
+
+Cantidad
+
+Stock físico
+
+20
+
+Stock reservado
+
+11
+
+Stock disponible
+
+9
+
+Cuando se finaliza el trabajo, se descuentan las unidades del stock físico y se libera la reserva:
+
+Concepto
+
+Cantidad
+
+Stock físico
+
+15
+
+Stock reservado
+
+6
+
+Stock disponible
+
+9
+
+Atención: esta lógica debe implementarse mediante transacciones SQL. Una transacción garantiza que las operaciones relacionadas se completen juntas o se reviertan si ocurre un error.
+
+También hay que evitar que una cita se descuente dos veces. Para ello, cada cita debe tener un estado y el proceso de descuento solamente podrá ejecutarse una vez.
+
+3. Distribución general de los cinco sprints
+La planificación original del documento establece las siguientes fechas:
+
+Sprint
+
+Inicio
+
+Finalización
+
+Sprint 1
+
+11/11/2026
+
+30/11/2026
+
+Sprint 2
+
+30/11/2026
+
+14/12/2026
+
+Sprint 3
+
+14/12/2026
+
+28/12/2026
+
+Sprint 4
+
+28/12/2026
+
+11/01/2027
+
+Sprint 5
+
+11/01/2027
+
+25/01/2027
+
+Cierre
+
+25/01/2027
+
+01/02/2027
+
+La idea será desarrollar el proyecto progresivamente. Cada sprint tendrá un resultado funcional o documental concreto.
+
+Roadmap de LockAgenda
+Sprint 1 — Fundamentos y autenticación
+
+11 al 30 de noviembre
+Preparar el entorno, diseñar la arquitectura, crear la base de datos e implementar el inicio y cierre de sesión y los datos de la empresa.
+
+Sprint 2 — Inventario y datos auxiliares
+
+30 de noviembre al 14 de diciembre
+Diseñar y programar la gestión de insumos, categorías, servicios y los datos mínimos de clientes.
+
+Sprint 3 — Agenda y reserva automática
+
+14 al 28 de diciembre
+Programar las citas, asignación de insumos, validaciones de disponibilidad y reserva automática.
+
+Sprint 4 — Finalización y descuento automático
+
+28 de diciembre al 11 de enero
+Programar la finalización de trabajos, el descuento automático del inventario y el primer reporte.
+
+Sprint 5 — Reportes, estadísticas y cierre técnico
+
+11 al 25 de enero
+Completar los reportes, estadísticas, pruebas de integración, documentación y validación general.
+
+Esta distribución tiene una lógica de dependencias:
+
+Primero necesitamos una aplicación que funcione y permita identificar a los usuarios.
+
+Después necesitamos almacenar los insumos y servicios.
+
+Una vez que tenemos clientes, servicios e inventario, podemos crear citas.
+
+Cuando las citas funcionan, podemos automatizar las reservas y los descuentos.
+
+Finalmente, podemos generar informes basados en datos reales.
+
+No tendría sentido comenzar programando reportes cuando todavía no existen citas ni movimientos de inventario.
+
+4. Desarrollo detallado del Sprint 1: Fundamentos y autenticación
+11/11/2026 – 30/11/2026
+Sprint 1
+Objetivo: disponer de una aplicación Flask funcionando, con una base de datos SQLite, una estructura organizada, un sistema de autenticación básico y la posibilidad de configurar los datos de la empresa.
+
+Este sprint es especialmente importante porque establecerá los cimientos de todo el proyecto.
+
+No debemos apresurarnos a programar funcionalidades complejas sin tener antes preparada la estructura.
+
+4.1. Historias de usuario incluidas
+Historia
+
+Puntos
+
+Trabajo
+
+HU-01
+
+3
+
+Programar
+
+HU-02
+
+3
+
+Programar
+
+HU-06
+
+3
+
+Programar
+
+HU-07
+
+1
+
+Programar
+
+Total: 10 puntos de historia.
+
+Además, comenzaremos el diseño de HU-03, HU-04 y HU-05, porque necesitamos definir cómo se almacenarán los usuarios y sus perfiles.
+
+4.2. Tareas del Sprint 1
+Tarea 1. Preparación del entorno de desarrollo
+Tarea técnica
+Antes de programar debemos preparar el ordenador y las herramientas.
+
+Actividades:
+
+Instalar Python 3.12.
+
+Instalar Visual Studio Code.
+
+Instalar Git.
+
+Instalar DB Browser for SQLite.
+
+Crear una carpeta llamada LockAgenda.
+
+Abrir esa carpeta desde Visual Studio Code.
+
+Crear un entorno virtual de Python.
+
+Instalar Flask.
+
+Instalar las dependencias necesarias.
+
+Inicializar el repositorio Git.
+
+Comandos que tendrás que utilizar en la terminal:
+
+# Crear la carpeta
+mkdir LockAgenda
+
+# Entrar en la carpeta
+cd LockAgenda
+
+# Crear entorno virtual
+python -m venv venv
+
+# Activar en Windows
+venv\Scripts\activate
+
+# Instalar Flask
+pip install flask
+
+# Instalar herramientas de pruebas
+pip install pytest
+
+# Guardar las dependencias
+pip freeze > requirements.txt
+
+# Inicializar Git
+git init
+
+Una vez realizado esto, crea un archivo app.py con una aplicación mínima:
+
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def inicio():
+    return "LockAgenda funciona correctamente"
+
+if __name__ == "__main__":
+    app.run(debug=True)
+
+Ejecuta:
+
+python app.py
+
+Abre el navegador en:
+
+http://127.0.0.1:5000
+Si aparece el texto «LockAgenda funciona correctamente», habrás conseguido ejecutar tu primera aplicación Flask.
+
+Resultado esperado: entorno preparado y aplicación web funcionando localmente.
+
+Tarea 2. Diseñar la arquitectura del sistema
+Diseño técnico
+Debes preparar los siguientes documentos:
+
+Diagrama de arquitectura MVC.
+
+Diagrama de componentes.
+
+Estructura de carpetas del proyecto.
+
+Descripción de las responsabilidades de cada capa.
+
+El diagrama de componentes debe mostrar como mínimo:
+
+Aplicación Flask.
+
+Módulo de autenticación.
+
+Módulo de organización.
+
+Módulo de inventario.
+
+Módulo de agenda.
+
+Módulo de reportes.
+
+Base de datos SQLite.
+
+No hace falta crear microservicios ni desplegar diferentes aplicaciones.
+
+Resultado esperado: arquitectura documentada y aprobada antes de avanzar con la programación.
+
+Tarea 3. Diseño de la base de datos
+Diseño técnico
+Debes elaborar el diagrama entidad-relación (ER).
+
+En este sprint se deben definir especialmente las siguientes tablas:
+
+Usuarios.
+
+Perfiles.
+
+Empresa.
+
+Clientes.
+
+Insumos.
+
+Categorías.
+
+Servicios.
+
+Citas.
+
+Cita_insumos.
+
+Movimientos.
+
+Aunque algunas tablas se programarán en sprints posteriores, debemos definir desde el principio cómo se relacionarán.
+
+También debes crear un diccionario de datos.
+
+Ejemplo:
+
+Tabla
+
+Campo
+
+Tipo
+
+Descripción
+
+usuarios
+
+id
+
+INTEGER
+
+Identificador del usuario
+
+usuarios
+
+nombre
+
+TEXT
+
+Nombre del usuario
+
+usuarios
+
+email
+
+TEXT
+
+Correo electrónico
+
+usuarios
+
+password_hash
+
+TEXT
+
+Contraseña almacenada mediante hash
+
+usuarios
+
+perfil_id
+
+INTEGER
+
+Perfil asignado
+
+usuarios
+
+activo
+
+INTEGER
+
+Indica si puede acceder
+
+Importante: nunca guardes contraseñas en texto plano. Debes almacenar su hash utilizando las herramientas de seguridad de Python.
+
+Resultado esperado: diagrama ER y diccionario de datos iniciales.
+
+Tarea 4. Crear la base de datos SQLite
+Programación
+Una vez diseñado el modelo, debemos crear físicamente la base de datos.
+
+Actividades:
+
+Crear el archivo lockagenda.db.
+
+Crear el módulo de conexión connection.py.
+
+Crear el archivo schema.sql.
+
+Definir las tablas iniciales.
+
+Definir las claves primarias.
+
+Definir las claves foráneas.
+
+Activar las restricciones de claves foráneas en SQLite.
+
+Comprobar que las tablas se crean correctamente.
+
+Ejemplo simplificado de una tabla:
+
+CREATE TABLE perfiles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    descripcion TEXT
+);
+
+CREATE TABLE usuarios (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    perfil_id INTEGER NOT NULL,
+    activo INTEGER DEFAULT 1,
+    FOREIGN KEY (perfil_id)
+        REFERENCES perfiles(id)
+);
+
+No debes crear todas las tablas de golpe si todavía no entiendes cómo funcionan. Podemos incorporar las tablas restantes progresivamente, manteniendo el diseño definido.
+
+Resultado esperado: base de datos creada y comprobada.
+
+Tarea 5. Diseñar la interfaz general
+Diseño de interfaz
+Antes de programar las pantallas, prepara unos mockups sencillos.
+
+Debes diseñar:
+
+Pantalla de inicio de sesión.
+
+Pantalla principal o dashboard.
+
+Menú de navegación.
+
+Pantalla de configuración de empresa.
+
+La interfaz debería tener una estructura común.
+
+Por ejemplo:
+
+LockAgenda
+
+Usuario administrador
+
+MENÚ
+
+Inicio
+
+Empresa
+
+Inventario
+
+Agenda
+
+Reportes
+
+Panel principal
+
+12
+Citas
+
+35
+Insumos
+
+Área de contenido de la aplicación
+
+Ejemplo conceptual de distribución visual, no una pantalla que debas programar completa en este sprint.
+
+Resultado esperado: diseño visual general del sistema.
+
+Tarea 6. Programar HU-01: Inicio de sesión
+Programación obligatoria
+El objetivo es permitir que un usuario introduzca sus credenciales y acceda a LockAgenda.
+
+Actividades:
+
+Crear la plantilla login.html.
+
+Crear la ruta /login en Flask.
+
+Crear un formulario con email y contraseña.
+
+Recibir los datos del formulario.
+
+Consultar el usuario en SQLite.
+
+Comprobar que el usuario existe.
+
+Comprobar que está activo.
+
+Verificar la contraseña mediante su hash.
+
+Crear una sesión de usuario si los datos son correctos.
+
+Redirigir al dashboard.
+
+Mostrar un mensaje si los datos son incorrectos.
+
+La aplicación debe utilizar sesiones de Flask para mantener identificado al usuario.
+
+Pruebas:
+
+Caso
+
+Resultado esperado
+
+Email correcto y contraseña correcta
+
+Accede
+
+Email inexistente
+
+Muestra error
+
+Contraseña incorrecta
+
+Muestra error
+
+Usuario inactivo
+
+No permite acceder
+
+Campos vacíos
+
+Solicita completar los datos
+
+Tarea 7. Programar HU-02: Cierre de sesión
+Programación obligatoria
+Debemos permitir que el usuario abandone su sesión.
+
+Actividades:
+
+Crear la ruta /logout.
+
+Eliminar los datos de sesión.
+
+Redirigir al login.
+
+Impedir que un usuario sin sesión acceda al dashboard.
+
+Proteger las rutas internas mediante un mecanismo común de autenticación.
+
+Una cuestión importante: no basta con redirigir al login. Cada página protegida debe comprobar que existe una sesión válida.
+
+La prueba del botón «Atrás» debe verificar que el navegador no permite volver a utilizar una sesión cerrada. No debes confiar exclusivamente en deshabilitar la caché: la protección real debe estar en el servidor.
+
+Tarea 8. Programar HU-06: Configuración de empresa
+Programación obligatoria
+Debemos crear una pantalla que permita introducir los datos generales de la cerrajería.
+
+Campos:
+
+Razón social.
+
+NIF/CUIT.
+
+Dirección.
+
+Teléfono.
+
+Email.
+
+Logotipo.
+
+Actividades:
+
+Crear la tabla empresa.
+
+Crear el formulario HTML.
+
+Crear la ruta para consultar los datos.
+
+Crear la ruta para guardar los datos.
+
+Implementar la actualización de los datos existentes.
+
+Validar los campos obligatorios.
+
+Implementar la carga del logotipo.
+
+Guardar la ubicación del archivo del logotipo.
+
+Mostrar un mensaje de confirmación.
+
+Para simplificar, la aplicación tendrá un único registro de empresa.
+
+Tarea 9. Programar HU-07: Visualizar datos de empresa
+Debemos mostrar los datos almacenados en HU-06 en el encabezado de la aplicación y en las pantallas donde corresponda.
+
+No hay que volver a introducir los datos: se consultarán directamente en SQLite.
+
+Resultado esperado: los datos configurados aparecen en la interfaz.
+
+Tarea 10. Pruebas y cierre del sprint
+Actividades:
+
+Comprobar la conexión con SQLite.
+
+Probar el login.
+
+Probar el logout.
+
+Comprobar el acceso restringido.
+
+Guardar los datos de empresa.
+
+Modificar los datos.
+
+Comprobar la visualización del logotipo.
+
+Comprobar el funcionamiento en navegador.
+
+Documentar los resultados.
+
+Guardar los cambios en Git.
+
+4.3. Resultado que debes tener al terminar el Sprint 1
+Entregable del sprint
+Primera versión funcional de LockAgenda
+
+Al terminar debes tener:
+
+
+Aplicación Flask funcionando.
+
+Base de datos SQLite creada.
+
+Estructura MVC preparada.
+
+Diagrama ER inicial.
+
+Diccionario de datos inicial.
+
+Pantalla de inicio de sesión.
+
+Cierre de sesión.
+
+Control de acceso básico.
+
+Configuración de empresa.
+
+Visualización de datos de empresa.
+
+Pruebas documentadas.
+5. Desarrollo detallado del Sprint 2: Inventario y datos auxiliares
+30/11/2026 – 14/12/2026
+Sprint 2
+Objetivo: disponer de un inventario funcional que permita registrar insumos, clasificarlos, modificar sus existencias y consultar el catálogo de servicios.
+
+En este sprint empezaremos a desarrollar una de las partes más importantes del proyecto: el control de materiales.
+
+5.1. Historias de usuario incluidas
+Historia
+
+Puntos
+
+Trabajo
+
+HU-08
+
+5
+
+Programación mínima necesaria
+
+HU-11
+
+5
+
+Programar
+
+HU-12
+
+2
+
+Programar
+
+HU-13
+
+3
+
+Programar
+
+HU-14
+
+2
+
+Programar
+
+Total orientativo: 17 puntos.
+
+HU-08 se limitará al registro, consulta y selección de clientes necesarios para trabajar con la agenda. No desarrollaremos todavía un módulo avanzado de gestión de clientes ni el historial completo.
+
+5.2. Tareas del Sprint 2
+Tarea 1. Revisar y completar el diseño de la base de datos
+Actividades:
+
+Revisar el diagrama ER.
+
+Revisar las claves primarias y foráneas.
+
+Completar el diccionario de datos.
+
+Definir los campos de insumos.
+
+Definir los campos de categorías.
+
+Definir los campos de movimientos.
+
+Definir los campos de servicios.
+
+Definir las relaciones entre tablas.
+
+La tabla insumos debe contener, como mínimo:
+
+Campo
+
+Tipo
+
+Descripción
+
+id
+
+INTEGER
+
+Identificador
+
+nombre
+
+TEXT
+
+Nombre del insumo
+
+descripcion
+
+TEXT
+
+Descripción
+
+categoria_id
+
+INTEGER
+
+Categoría
+
+precio
+
+REAL
+
+Precio unitario
+
+stock_actual
+
+INTEGER
+
+Stock físico
+
+stock_reservado
+
+INTEGER
+
+Stock comprometido
+
+activo
+
+INTEGER
+
+Estado del insumo
+
+Tarea 2. Programar HU-12: CRUD de categorías
+Programación
+Primero debemos poder clasificar los materiales.
+
+Actividades:
+
+Crear la tabla categorias.
+
+Crear el modelo categoria.py.
+
+Crear la ruta para listar categorías.
+
+Crear el formulario para registrar categorías.
+
+Implementar la inserción en SQLite.
+
+Implementar la edición.
+
+Implementar la eliminación, controlando que no se eliminen categorías utilizadas.
+
+Mostrar las categorías en una tabla HTML.
+
+Ejemplo:
+
+ID
+
+Categoría
+
+1
+
+Carcasas
+
+2
+
+Chips transponder
+
+3
+
+Llaves vírgenes
+
+4
+
+Cerraduras
+
+5
+
+Bombines
+
+Resultado: categorías disponibles para clasificar los insumos.
+
+Tarea 3. Programar HU-11: CRUD de insumos
+Programación obligatoria
+Esta será una de las funcionalidades más importantes del sprint.
+
+CRUD significa:
+
+Create: crear.
+
+Read: consultar.
+
+Update: modificar.
+
+Delete: eliminar.
+
+Actividades:
+
+A. Crear insumos
+
+Crear formulario de alta.
+
+Introducir nombre.
+
+Introducir descripción.
+
+Seleccionar categoría.
+
+Introducir precio.
+
+Introducir stock inicial.
+
+Guardar en SQLite.
+
+B. Consultar insumos
+
+Crear pantalla de listado.
+
+Consultar los insumos en SQLite.
+
+Mostrar nombre, categoría, precio y existencias.
+
+Mostrar el stock reservado.
+
+Mostrar el stock disponible.
+
+C. Modificar insumos
+
+Seleccionar un insumo.
+
+Recuperar sus datos.
+
+Mostrar formulario de edición.
+
+Permitir modificar nombre, descripción, categoría y precio.
+
+Guardar cambios.
+
+D. Dar de baja insumos
+
+En lugar de eliminar físicamente un insumo que pueda estar relacionado con citas o movimientos anteriores, utilizaremos una baja lógica.
+
+Esto significa que cambiaremos su estado a inactivo.
+
+De esta manera no perderemos información histórica.
+
+Tarea 4. Programar HU-13: Ajuste de inventario
+Programación obligatoria
+Debemos permitir que el usuario registre entradas manuales de materiales.
+
+Por ejemplo, la cerrajería compra 20 carcasas nuevas y necesita incorporarlas al inventario.
+
+Actividades:
+
+Crear el formulario de ajuste.
+
+Seleccionar el insumo.
+
+Introducir la cantidad.
+
+Registrar el tipo de movimiento.
+
+Guardar el movimiento en SQLite.
+
+Actualizar el stock físico.
+
+Mostrar el nuevo stock.
+
+Debemos distinguir las entradas de las salidas y mantener un historial de movimientos.
+
+Ejemplo:
+
+Movimiento
+
+Cantidad
+
+Stock anterior
+
+Stock nuevo
+
+Entrada inicial
+
++20
+
+0
+
+20
+
+Nueva compra
+
++10
+
+20
+
+30
+
+Ajuste manual
+
++5
+
+30
+
+35
+
+No debemos permitir cantidades negativas ni ajustes que generen existencias inconsistentes.
+
+Tarea 5. Programar HU-14: Catálogo de servicios
+Programación
+La agenda necesitará un catálogo de trabajos que puedan seleccionarse al crear una cita.
+
+Ejemplos:
+
+Copia de llave de automóvil.
+
+Sustitución de cerradura.
+
+Cambio de bombín.
+
+Reparación de puerta automática.
+
+Instalación de motor.
+
+Actividades:
+
+Crear tabla servicios.
+
+Crear formulario de alta.
+
+Crear listado.
+
+Permitir modificar la descripción.
+
+Permitir modificar la tarifa.
+
+Permitir dar de baja un servicio.
+
+Preparar la consulta para que la agenda pueda utilizar el catálogo.
+
+Tarea 6. Programar la gestión mínima de clientes (HU-08)
+Alcance reducido por dependencia
+La agenda no puede funcionar sin clientes.
+
+Por tanto, necesitamos implementar:
+
+Alta de cliente.
+
+Consulta de clientes.
+
+Modificación de datos básicos.
+
+Selección de cliente al crear una cita.
+
+No necesitamos implementar en este momento:
+
+Historial avanzado.
+
+Gestión completa de vehículos.
+
+Informes específicos de clientes.
+
+Funcionalidades adicionales que no estén en el alcance de programación.
+
+Campos mínimos:
+
+Nombre.
+
+Teléfono.
+
+Email.
+
+Dirección.
+
+Tarea 7. Diseñar las pantallas del inventario
+Se deben preparar los siguientes mockups:
+
+Listado de insumos.
+
+Formulario de alta.
+
+Formulario de modificación.
+
+Gestión de categorías.
+
+Ajuste de inventario.
+
+Catálogo de servicios.
+
+Registro de clientes.
+
+Tarea 8. Pruebas del inventario
+Debemos comprobar:
+
+Prueba
+
+Resultado esperado
+
+Crear insumo
+
+Se almacena en SQLite
+
+Consultar insumos
+
+Aparecen en el listado
+
+Modificar precio
+
+Se actualiza
+
+Dar de baja
+
+No aparece como activo
+
+Crear categoría
+
+Se guarda
+
+Asociar categoría
+
+Se establece la FK
+
+Registrar entrada
+
+Aumenta stock_actual
+
+Introducir cantidad negativa
+
+Se rechaza
+
+Crear servicio
+
+Aparece en catálogo
+
+Registrar cliente
+
+Se guarda correctamente
+
+Tarea 9. Integración y cierre
+Comprobar que las pantallas utilizan la base de datos correcta.
+
+Verificar las relaciones entre categorías e insumos.
+
+Comprobar que los ajustes de inventario se registran correctamente.
+
+Comprobar que los servicios pueden consultarse desde otros módulos.
+
+Guardar los cambios en Git.
+
+Documentar las pruebas.
+
+5.3. Resultado del Sprint 2
+Entregable del sprint
+Inventario funcional
+
+
+CRUD de insumos.
+
+Gestión de categorías.
+
+Control de stock físico.
+
+Control de stock reservado como campo de datos.
+
+Registro de entradas manuales.
+
+Historial de movimientos.
+
+Catálogo de servicios.
+
+Gestión básica de clientes.
+
+Pantallas de inventario.
+
+Pruebas funcionales.
+Al terminar este sprint, deberías poder registrar los materiales que utiliza una cerrajería y consultar sus existencias.
+
+Todavía no tendremos la automatización de reservas, pero la base de datos estará preparada para desarrollarla.
+
+6. Desarrollo detallado del Sprint 3: Agenda electrónica y reserva automática
+14/12/2026 – 28/12/2026
+Sprint 3
+Objetivo: desarrollar el núcleo operativo de LockAgenda: la creación de citas, la asociación de clientes, la selección de servicios, la asignación de materiales y la reserva automática del stock.
+
+Este sprint es probablemente el más importante de todo el proyecto.
+
+Aquí comenzaremos a conectar los diferentes módulos que hemos desarrollado anteriormente.
+
+6.1. Historias de usuario incluidas
+Historia
+
+Puntos
+
+HU-15 Agendar cita
+
+5
+
+HU-16 Asignar insumos a cita
+
+5
+
+HU-17 Reprogramar/cancelar cita
+
+3
+
+HU-19 Reserva automática
+
+8
+
+Total: 21 puntos de historia.
+
+6.2. Tareas del Sprint 3
+Tarea 1. Diseñar la estructura de la agenda
+Antes de programar debemos diseñar cómo se almacenarán las citas.
+
+La tabla citas tendrá los siguientes campos:
+
+Campo
+
+Tipo
+
+Descripción
+
+id
+
+INTEGER
+
+Identificador
+
+cliente_id
+
+INTEGER
+
+Cliente asociado
+
+usuario_id
+
+INTEGER
+
+Técnico responsable
+
+servicio_id
+
+INTEGER
+
+Servicio seleccionado
+
+fecha
+
+TEXT
+
+Fecha de la cita
+
+hora
+
+TEXT
+
+Hora de inicio
+
+estado
+
+TEXT
+
+Estado de la cita
+
+observaciones
+
+TEXT
+
+Información adicional
+
+También debemos completar la tabla cita_insumos:
+
+Campo
+
+Tipo
+
+Descripción
+
+id
+
+INTEGER
+
+Identificador
+
+cita_id
+
+INTEGER
+
+Cita asociada
+
+insumo_id
+
+INTEGER
+
+Insumo seleccionado
+
+cantidad
+
+INTEGER
+
+Unidades necesarias
+
+Tarea 2. Diseñar el flujo de creación de citas
+El flujo debe ser el siguiente:
+
+Inicio: Nueva cita
+
+Seleccionar cliente
+Seleccionar servicio
+Introducir fecha y hora
+Comprobar disponibilidad del horario
+Seleccionar insumos y cantidades
+Comprobar stock disponible
+Reservar materiales y guardar cita
+Cita registrada correctamente
+
+Este flujo será la referencia para la programación.
+
+Tarea 3. Programar HU-15: Agendar cita
+Programación obligatoria
+Actividades:
+
+Crear la pantalla de agenda.
+
+Crear el formulario de nueva cita.
+
+Recuperar los clientes de SQLite.
+
+Recuperar los servicios disponibles.
+
+Recuperar los usuarios que pueden actuar como responsables.
+
+Permitir seleccionar fecha.
+
+Permitir seleccionar hora.
+
+Guardar la cita.
+
+Comprobar que no exista otra cita incompatible.
+
+Mostrar confirmación.
+
+Una cuestión que debemos definir: la disponibilidad debe comprobarse por técnico responsable, no necesariamente de forma global. Dos técnicos diferentes pueden realizar trabajos simultáneamente.
+
+Para simplificar el proyecto, puedes utilizar una duración fija por cita o definir una duración estimada para cada servicio. La comprobación de solapamientos debe tener en cuenta esa duración si la incorporas.
+
+Tarea 4. Programar HU-16: Asignar insumos a cita
+Programación obligatoria
+La finalidad es asociar los materiales necesarios a cada trabajo.
+
+Ejemplo:
+
+El cliente solicita una copia de llave de automóvil.
+
+La cita podría necesitar:
+
+Insumo
+
+Cantidad
+
+Carcasa
+
+1
+
+Chip transponder
+
+1
+
+Llave virgen
+
+1
+
+Actividades:
+
+Crear la sección de selección de materiales.
+
+Consultar los insumos disponibles.
+
+Permitir seleccionar uno o varios.
+
+Permitir indicar cantidades.
+
+Calcular el stock disponible.
+
+Comprobar que existe cantidad suficiente.
+
+Asociar los insumos a la cita.
+
+Mostrar los materiales seleccionados.
+
+Importante: no debes permitir guardar una cita con materiales que no tengan disponibilidad suficiente.
+
+Tarea 5. Programar HU-19: Proceso automático de reserva
+Programación obligatoria y prioritaria
+Esta es una de las funcionalidades centrales del proyecto.
+
+El sistema debe reservar automáticamente los insumos necesarios cuando se crea una cita con materiales asignados.
+
+Para entenderlo, supongamos que tenemos:
+
+20 carcasas en stock físico.
+
+5 carcasas reservadas.
+
+Una nueva cita necesita 3 carcasas.
+
+El sistema debe realizar lo siguiente:
+
+Consultar el stock físico.
+
+Consultar el stock reservado.
+
+Calcular el stock disponible.
+
+Comprobar si hay unidades suficientes.
+
+Crear la cita.
+
+Registrar los materiales asociados.
+
+Incrementar el stock reservado.
+
+Guardar todos los cambios.
+
+Si alguno de los materiales no tiene disponibilidad suficiente, no debe guardarse parcialmente la reserva.
+
+La operación debe ejecutarse dentro de una transacción SQL.
+
+Ejemplo de lógica en Python:
+
+def reservar_insumos(cita_id, insumos):
+
+    # Abrir conexión y comenzar transacción
+    # Comprobar stock disponible
+    # Verificar todas las cantidades
+    # Si falta algún insumo, cancelar
+
+    # Si todos están disponibles:
+    # Guardar los insumos asociados
+    # Incrementar stock_reservado
+    # Confirmar transacción
+
+    pass
+
+Este es solamente un esquema conceptual. La implementación real se completará utilizando las consultas SQLite correspondientes.
+
+Tarea 6. Programar HU-17: Reprogramar y cancelar cita
+Programación
+Debemos permitir modificar una cita existente.
+
+Reprogramación:
+
+Seleccionar una cita.
+
+Modificar fecha y hora.
+
+Comprobar disponibilidad del nuevo horario.
+
+Actualizar la información.
+
+Mantener los insumos reservados.
+
+Cancelación:
+
+Seleccionar la cita.
+
+Solicitar confirmación.
+
+Cambiar su estado a cancelada.
+
+Liberar los insumos que estaban reservados.
+
+Registrar los movimientos correspondientes.
+
+Guardar los cambios.
+
+Una cita cancelada no debe conservar unidades reservadas.
+
+También debemos evitar cancelar dos veces una misma cita o liberar dos veces sus materiales.
+
+Tarea 7. Diseñar la interfaz de la agenda
+Se deben preparar:
+
+Pantalla principal de agenda.
+
+Formulario de alta de citas.
+
+Formulario de selección de insumos.
+
+Pantalla de detalles de una cita.
+
+Modal de reprogramación.
+
+Modal de cancelación.
+
+Indicadores visuales de estado.
+
+Estados propuestos:
+
+Estado
+
+Significado
+
+Agendada
+
+Cita creada
+
+En proceso
+
+Trabajo iniciado
+
+Finalizada
+
+Trabajo terminado
+
+Cancelada
+
+Cita anulada
+
+Tarea 8. Pruebas unitarias de reserva
+Debemos probar la lógica sin necesidad de utilizar toda la interfaz.
+
+Casos:
+
+Caso
+
+Resultado esperado
+
+Stock suficiente
+
+Reserva correcta
+
+Stock insuficiente
+
+Reserva rechazada
+
+Stock exactamente igual a lo solicitado
+
+Reserva correcta
+
+Varios insumos disponibles
+
+Reserva de todos
+
+Un insumo insuficiente entre varios
+
+Se cancela toda la operación
+
+Cita cancelada
+
+Se liberan reservas
+
+Repetir una reserva
+
+No duplica cantidades
+
+Tarea 9. Pruebas funcionales de agenda
+Debemos utilizar el navegador para comprobar:
+
+Crear una cita.
+
+Seleccionar cliente.
+
+Seleccionar servicio.
+
+Seleccionar técnico.
+
+Seleccionar insumos.
+
+Intentar crear una cita sin stock.
+
+Reprogramar una cita.
+
+Cancelar una cita.
+
+Consultar las citas existentes.
+
+Tarea 10. Integración y cierre
+Comprobar que:
+
+El inventario muestra las reservas realizadas.
+
+La agenda muestra las citas correctamente.
+
+Los clientes se relacionan correctamente.
+
+Los servicios se recuperan desde su catálogo.
+
+Los movimientos de inventario quedan registrados.
+
+6.3. Resultado del Sprint 3
+Entregable del sprint
+Agenda con reserva automática
+
+
+Crear citas.
+
+Seleccionar clientes.
+
+Seleccionar servicios.
+
+Asignar técnicos.
+
+Asignar insumos.
+
+Validar disponibilidad horaria.
+
+Reservar stock automáticamente.
+
+Reprogramar citas.
+
+Cancelar citas.
+
+Liberar reservas al cancelar.
+
+Pruebas unitarias y funcionales.
+Al finalizar este sprint, LockAgenda ya podrá gestionar el circuito de creación de un trabajo y reservar los materiales necesarios para realizarlo.
+
+7. Desarrollo detallado del Sprint 4: Finalización de trabajos y descuento automático
+28/12/2026 – 11/01/2027
+Sprint 4
+Objetivo: completar el circuito operativo de LockAgenda mediante la finalización de trabajos, el descuento automático de los materiales utilizados y la generación del primer reporte.
+
+En el sprint anterior hemos conseguido reservar los materiales cuando se crea una cita. Ahora debemos completar el ciclo.
+
+La lógica que queremos conseguir es:
+
+Se crea una cita.
+
+Se asignan materiales.
+
+El sistema reserva los materiales.
+
+Se realiza el trabajo.
+
+El usuario marca el trabajo como finalizado.
+
+El sistema descuenta automáticamente los materiales del stock físico.
+
+Se liberan las unidades reservadas.
+
+Se registra el movimiento de inventario.
+
+7.1. Historias de usuario incluidas
+Historia
+
+Puntos
+
+Trabajo
+
+HU-18 Finalizar trabajo
+
+5
+
+Programar
+
+HU-20 Descuento automático
+
+8
+
+Programar
+
+HU-21 Reporte de trabajos por fecha
+
+5
+
+Programar
+
+HU-24 Registro de auditoría
+
+3
+
+Diseño
+
+Total de historias de usuario programadas: 18 puntos.
+
+HU-24 se trabajará a nivel de diseño, especificando qué eventos deben registrarse y cómo debería funcionar el sistema de auditoría.
+
+7.2. Tareas del Sprint 4
+Tarea 1. Revisar el funcionamiento de las reservas
+Antes de programar los descuentos debemos comprobar que las reservas del sprint anterior funcionan correctamente.
+
+Actividades:
+
+Crear varias citas.
+
+Reservar diferentes insumos.
+
+Consultar el stock físico.
+
+Consultar el stock reservado.
+
+Comprobar el stock disponible.
+
+Comprobar la cancelación de citas.
+
+Verificar que las reservas se liberan correctamente.
+
+Esta tarea es necesaria porque el descuento automático depende directamente de la reserva.
+
+Tarea 2. Diseñar el flujo de finalización de trabajos
+El proceso debe seguir esta secuencia:
+
+Seleccionar cita
+
+Comprobar que está agendada o en proceso
+Verificar los insumos reservados
+Descontar los insumos del stock físico
+Liberar el stock reservado
+Registrar movimientos de inventario
+Cambiar estado a FINALIZADA
+Todas las operaciones relacionadas deben ejecutarse dentro de una misma transacción.
+
+Si ocurre un error, se debe revertir todo el proceso para evitar que el sistema descuente materiales sin finalizar la cita.
+
+Tarea 3. Programar HU-20: Proceso automático de descuento
+Programación obligatoria y prioritaria
+Esta historia implementa la lógica de negocio que permite descontar los insumos automáticamente.
+
+Ejemplo:
+
+Antes de finalizar el trabajo:
+
+Concepto
+
+Cantidad
+
+Stock físico
+
+20
+
+Stock reservado
+
+5
+
+Stock disponible
+
+15
+
+La cita tiene reservadas 2 unidades.
+
+Cuando se finaliza:
+
+Concepto
+
+Cantidad
+
+Stock físico
+
+18
+
+Stock reservado
+
+3
+
+Stock disponible
+
+15
+
+Actividades:
+
+Crear la función de descuento en stock_service.py.
+
+Recuperar los insumos asociados a la cita.
+
+Comprobar las cantidades reservadas.
+
+Comprobar que el trabajo no haya sido finalizado anteriormente.
+
+Restar las unidades del stock físico.
+
+Restar las unidades del stock reservado.
+
+Registrar los movimientos de salida.
+
+Confirmar la transacción.
+
+Revertir la transacción si ocurre algún error.
+
+Una regla fundamental: no se puede permitir que una cita finalizada vuelva a descontar materiales si el usuario pulsa dos veces el botón de finalización.
+
+Tarea 4. Programar HU-18: Finalizar trabajo
+Programación obligatoria
+Una vez implementada la lógica de descuento, debemos conectarla con la interfaz.
+
+Actividades:
+
+Crear la pantalla de detalles de la cita.
+
+Mostrar los datos del cliente.
+
+Mostrar el servicio seleccionado.
+
+Mostrar los insumos asignados.
+
+Añadir el botón «Finalizar trabajo».
+
+Solicitar confirmación.
+
+Ejecutar el proceso de descuento.
+
+Cambiar el estado de la cita.
+
+Mostrar un mensaje de éxito.
+
+Actualizar la información de la agenda.
+
+La pantalla no debe realizar directamente las operaciones SQL de inventario. Debe llamar a la función correspondiente del servicio de negocio.
+
+Tarea 5. Pruebas unitarias del descuento automático
+Debemos preparar pruebas para comprobar que la función funciona correctamente.
+
+Prueba
+
+Resultado esperado
+
+Finalizar cita con insumos reservados
+
+Descuento correcto
+
+Finalizar cita sin insumos
+
+Finalización correcta sin descuento
+
+Finalizar dos veces la misma cita
+
+No se produce segundo descuento
+
+Error durante la operación
+
+Se revierte toda la transacción
+
+Stock reservado inferior al consumo
+
+Se rechaza la operación
+
+Finalización correcta
+
+Stock reservado disminuye
+
+Finalización correcta
+
+Stock físico disminuye
+
+Estas pruebas son fundamentales porque un error en esta parte puede provocar diferencias entre las existencias reales y las almacenadas en la base de datos.
+
+Tarea 6. Diseñar y programar HU-21: Reporte de trabajos por fecha
+Programación obligatoria
+El documento de propuesta establece expresamente que se debe programar un reporte de trabajos realizados en un período de tiempo definido por el usuario.
+
+El reporte deberá permitir:
+
+Seleccionar una fecha inicial.
+
+Seleccionar una fecha final.
+
+Consultar los trabajos finalizados.
+
+Mostrar el cliente.
+
+Mostrar el servicio.
+
+Mostrar la fecha.
+
+Mostrar el técnico responsable.
+
+Actividades:
+
+Diseñar el mockup del reporte.
+
+Crear el formulario de fechas.
+
+Crear la consulta SQL.
+
+Recuperar las citas finalizadas.
+
+Mostrar los resultados en una tabla.
+
+Permitir exportar el reporte.
+
+Validar que la fecha inicial no sea posterior a la fecha final.
+
+Ejemplo de consulta SQL:
+
+SELECT
+    citas.id,
+    clientes.nombre AS cliente,
+    servicios.nombre AS servicio,
+    citas.fecha,
+    usuarios.nombre AS tecnico
+FROM citas
+JOIN clientes
+    ON citas.cliente_id = clientes.id
+JOIN servicios
+    ON citas.servicio_id = servicios.id
+JOIN usuarios
+    ON citas.usuario_id = usuarios.id
+WHERE citas.estado = 'Finalizada'
+AND citas.fecha BETWEEN ? AND ?
+ORDER BY citas.fecha;
+
+La exportación puede realizarse inicialmente a CSV, que es un formato sencillo de generar con Python.
+
+Tarea 7. Diseñar HU-24: Registro de auditoría
+Diseño, no programación
+Debemos documentar cómo debería funcionar el sistema de auditoría.
+
+Aunque no lo programemos, debemos especificar:
+
+Qué acciones deberían registrarse.
+
+Qué usuario realizó la acción.
+
+Fecha y hora.
+
+Tipo de operación.
+
+Registro afectado.
+
+Ejemplos de acciones:
+
+Inicio de sesión.
+
+Modificación de datos de empresa.
+
+Alta de insumo.
+
+Ajuste de stock.
+
+Cancelación de cita.
+
+Finalización de trabajo.
+
+También debemos preparar un diseño de la tabla logs y su diccionario de datos.
+
+Tarea 8. Integración y pruebas generales
+Actividades:
+
+Crear una cita.
+
+Reservar insumos.
+
+Consultar el inventario.
+
+Finalizar el trabajo.
+
+Comprobar el descuento.
+
+Comprobar la liberación de reservas.
+
+Comprobar el movimiento de salida.
+
+Generar un reporte.
+
+Verificar que la cita aparece en el reporte.
+
+Comprobar que una cita cancelada no aparece como trabajo finalizado.
+
+Tarea 9. Documentación y cierre del sprint
+Documentar la lógica de reserva.
+
+Documentar la lógica de descuento.
+
+Documentar las pruebas.
+
+Actualizar el diagrama de secuencia de finalización.
+
+Actualizar el diagrama de actividades.
+
+Guardar cambios en Git.
+
+7.3. Resultado del Sprint 4
+Entregable del sprint
+Circuito operativo completo
+
+
+Finalizar trabajos.
+
+Descontar stock automáticamente.
+
+Liberar stock reservado.
+
+Evitar descuentos duplicados.
+
+Registrar movimientos.
+
+Generar reporte de trabajos por fecha.
+
+Exportar reporte.
+
+Diseñar el sistema de auditoría.
+
+Pruebas unitarias y funcionales.
+Al terminar este sprint, tendremos implementado el principal objetivo funcional del proyecto: crear una cita, reservar los materiales necesarios y descontarlos automáticamente cuando se finaliza el trabajo.
+
+8. Desarrollo detallado del Sprint 5: Reportes, estadísticas y cierre técnico
+11/01/2027 – 25/01/2027
+Sprint 5
+Objetivo: completar los reportes, desarrollar el panel de estadísticas, terminar los diseños pendientes y realizar una validación integral del sistema.
+
+En este sprint no debemos introducir grandes funcionalidades nuevas que pongan en peligro el proyecto.
+
+La prioridad será completar lo que ya hemos desarrollado, comprobar que todo funciona correctamente y preparar la entrega.
+
+8.1. Historias de usuario incluidas
+Historia
+
+Puntos
+
+Trabajo
+
+HU-22 Reporte de consumo de insumos
+
+5
+
+Programar
+
+HU-23 Panel de estadísticas
+
+3
+
+Programar
+
+HU-03 CRUD de usuarios
+
+5
+
+Diseño complementario
+
+HU-04 Gestión de perfiles y permisos
+
+5
+
+Diseño complementario
+
+HU-05 Asignación de perfil
+
+2
+
+Diseño complementario
+
+HU-09 Gestión de vehículos
+
+3
+
+Diseño
+
+HU-10 Historial de cliente
+
+2
+
+Diseño
+
+HU-25 Consulta de logs
+
+2
+
+Diseño
+
+HU-26 Backup manual
+
+2
+
+Diseño
+
+Total programado: 8 puntos de historia.
+
+Las demás historias se completarán mediante documentación y diseño, sin implementar sus funcionalidades avanzadas.
+
+8.2. Tareas del Sprint 5
+Tarea 1. Diseñar y programar HU-22: Reporte de consumo de insumos
+Programación obligatoria
+El objetivo es consultar qué materiales se han utilizado durante un período determinado.
+
+Por ejemplo:
+
+La cerrajería quiere saber cuántos chips transponder ha utilizado durante el mes de diciembre.
+
+El reporte deberá mostrar:
+
+Nombre del insumo.
+
+Categoría.
+
+Cantidad utilizada.
+
+Fecha de utilización.
+
+Número de trabajos relacionados.
+
+Actividades:
+
+Diseñar el mockup del reporte.
+
+Crear el formulario de fechas.
+
+Crear la consulta SQL.
+
+Recuperar los movimientos de salida.
+
+Agrupar los resultados por insumo.
+
+Mostrar las cantidades consumidas.
+
+Añadir opción de exportación.
+
+Validar los resultados.
+
+Ejemplo de consulta:
+
+SELECT
+    insumos.nombre,
+    SUM(movimientos.cantidad) AS total_utilizado
+FROM movimientos
+JOIN insumos
+    ON movimientos.insumo_id = insumos.id
+WHERE movimientos.tipo = 'SALIDA'
+AND movimientos.fecha BETWEEN ? AND ?
+GROUP BY insumos.id, insumos.nombre
+ORDER BY total_utilizado DESC;
+
+Es importante que las cantidades de salida se almacenen con un criterio uniforme. Por ejemplo, si las salidas se guardan como valores positivos y se identifican mediante tipo = 'SALIDA', la consulta anterior funcionará correctamente.
+
+Tarea 2. Diseñar y programar HU-23: Panel de estadísticas
+Programación obligatoria
+El documento original especifica la programación de un panel de información estadística con los servicios más utilizados.
+
+También podemos incluir los insumos de mayor rotación, tal como plantea el Product Backlog.
+
+El panel tendrá:
+
+Indicador 1: Servicios más utilizados
+
+Mostrar los cinco servicios con mayor número de trabajos finalizados.
+
+Indicador 2: Insumos de mayor rotación
+
+Mostrar los cinco materiales que más se han consumido.
+
+Indicador 3: Trabajos realizados
+
+Mostrar el número total de trabajos finalizados en el período seleccionado.
+
+Actividades:
+
+Diseñar el mockup del dashboard.
+
+Preparar las consultas SQL.
+
+Recuperar los cinco servicios más solicitados.
+
+Recuperar los cinco insumos más utilizados.
+
+Preparar los datos para los gráficos.
+
+Crear gráficos utilizando una biblioteca sencilla, por ejemplo Chart.js.
+
+Mostrar los indicadores en la interfaz.
+
+Permitir filtrar por período si el tiempo disponible lo permite.
+
+Comprobar que los gráficos coinciden con las consultas SQL.
+
+Ejemplo conceptual:
+
+Panel estadístico
+
+125
+Trabajos finalizados
+
+48
+Insumos utilizados
+
+Servicios más solicitados
+
+Copia de llave de coche
+
+85
+
+Cambio de cerradura
+
+65
+
+Cambio de bombín
+
+48
+
+Reparación de motor
+
+32
+
+Instalación
+
+20
+
+Datos ilustrativos para visualizar el diseño. No son resultados reales de LockAgenda.
+
+Tarea 3. Completar el diseño de HU-03: CRUD de usuarios
+Diseño
+Debemos completar el diseño del módulo de usuarios.
+
+Documentar:
+
+Alta de usuario.
+
+Consulta de usuarios.
+
+Modificación de usuario.
+
+Baja lógica.
+
+Asignación de perfil.
+
+Recuperación de credenciales, si se contempla.
+
+Preparar:
+
+Diagrama de clases.
+
+Diccionario de datos.
+
+Mockup de listado.
+
+Mockup de formulario.
+
+Diagrama de actividad para el alta de usuario.
+
+El sistema ya dispondrá de usuarios suficientes para realizar las pruebas de autenticación, pero no construiremos una administración avanzada si no está incluida en el alcance programado.
+
+Tarea 4. Completar el diseño de HU-04: Perfiles y permisos
+Diseño
+Debemos documentar cómo se gestionarán los perfiles.
+
+Ejemplo:
+
+Perfil
+
+Agenda
+
+Inventario
+
+Reportes
+
+Configuración
+
+Administrador
+
+Sí
+
+Sí
+
+Sí
+
+Sí
+
+Técnico
+
+Sí
+
+Consulta
+
+No
+
+No
+
+Encargado
+
+Sí
+
+Sí
+
+Sí
+
+No
+
+Preparar:
+
+Diagrama entidad-relación.
+
+Diccionario de datos.
+
+Matriz de permisos.
+
+Mockup de gestión de perfiles.
+
+Descripción de la herencia de permisos.
+
+Para la implementación seleccionada bastará un control básico por perfil que proteja las rutas relevantes. La matriz dinámica y editable quedará documentada.
+
+Tarea 5. Completar el diseño de HU-05: Asignación de perfil
+Diseño
+Debemos documentar:
+
+Formulario de asignación.
+
+Relación usuario-perfil.
+
+Validación de perfiles existentes.
+
+Lógica de herencia de permisos.
+
+Comportamiento al cambiar el perfil de un usuario.
+
+Preparar el mockup del formulario de usuario con el selector de perfil.
+
+Tarea 6. Completar el diseño de HU-09: Gestión de vehículos
+Diseño
+No programaremos este módulo, pero debemos documentar su funcionamiento.
+
+Preparar:
+
+Tabla vehiculos.
+
+Relación con clientes.
+
+Diagrama ER.
+
+Diccionario de datos.
+
+Mockup de vehículos asociados a un cliente.
+
+Campos:
+
+Marca.
+
+Modelo.
+
+Año.
+
+Matrícula.
+
+Tarea 7. Completar el diseño de HU-10: Historial de clientes
+Diseño
+Debemos especificar cómo se consultarán los trabajos anteriores de un cliente.
+
+Preparar:
+
+Mockup de la pestaña de historial.
+
+Consulta SQL.
+
+Relación entre clientes y citas.
+
+Datos de ejemplo.
+
+Descripción del funcionamiento.
+
+La consulta utilizará la relación entre las tablas clientes y citas.
+
+Tarea 8. Completar el diseño de HU-25: Consulta de logs
+Diseño
+Preparar:
+
+Mockup de consulta de logs.
+
+Diccionario de datos.
+
+Consulta SQL por usuario.
+
+Consulta SQL por fecha.
+
+Filtros de búsqueda.
+
+Descripción de los resultados.
+
+No es necesario desarrollar una pantalla funcional de auditoría.
+
+Tarea 9. Completar el diseño de HU-26: Backup manual
+Diseño
+El documento contempla la posibilidad de realizar copias de seguridad manuales de SQLite.
+
+Debemos diseñar:
+
+Botón de backup.
+
+Proceso de generación.
+
+Ubicación de almacenamiento.
+
+Nombre del archivo.
+
+Mensaje de confirmación.
+
+Pseudocódigo del proceso.
+
+Un posible pseudocódigo:
+
+INICIO
+
+    Obtener ubicación de la base de datos
+
+    Crear nombre para el archivo de backup
+
+    Copiar la base de datos
+
+    Comprobar que el archivo existe
+
+    Mostrar mensaje de confirmación
+
+FIN
+No desarrollaremos el módulo completo de administración de backups porque no está incluido en el apartado de programación seleccionado.
+
+Tarea 10. Pruebas de integración completas
+Esta es una de las tareas más importantes del último sprint.
+
+Debemos probar el funcionamiento de todos los módulos programados como si fuéramos un usuario real de la cerrajería.
+
+La prueba principal será la siguiente:
+
+Prueba integral: ciclo completo de un trabajo
+
+Iniciar sesión en LockAgenda.
+Consultar los datos de la empresa.
+Registrar un cliente.
+Registrar un insumo con 20 unidades.
+Crear un servicio.
+Agendar una cita para ese cliente.
+Asignar 2 unidades del insumo.
+Comprobar que el stock reservado aumenta a 2.
+Finalizar el trabajo.
+Comprobar que el stock físico disminuye a 18.
+Comprobar que el stock reservado vuelve a 0.
+Generar el reporte de trabajos.
+Generar el reporte de consumo.
+Comprobar las estadísticas.
+Cerrar sesión.
+Criterio de aceptación
+El ciclo completo debe funcionar sin errores y mantener la coherencia de los datos.
+
+Tarea 11. Pruebas de seguridad y errores
+Debemos comprobar también situaciones anómalas:
+
+Intentar entrar sin credenciales.
+
+Intentar entrar con usuario inactivo.
+
+Intentar acceder a una ruta protegida sin iniciar sesión.
+
+Intentar reservar materiales insuficientes.
+
+Intentar finalizar una cita dos veces.
+
+Intentar cancelar una cita ya cancelada.
+
+Introducir fechas incorrectas.
+
+Introducir cantidades negativas.
+
+Introducir campos obligatorios vacíos.
+
+Tarea 12. Documentación final
+Debemos preparar la documentación necesaria para entregar el proyecto:
+
+Documento de arquitectura.
+
+Diagrama entidad-relación definitivo.
+
+Diccionario de datos.
+
+Diagramas UML correspondientes.
+
+Manual de instalación.
+
+Manual de usuario.
+
+Casos de prueba.
+
+Resultados de las pruebas.
+
+Limitaciones conocidas.
+
+Conclusiones.
+
+8.3. Resultado del Sprint 5
+Entregable del sprint
+Versión final de LockAgenda
+
+
+Reporte de trabajos.
+
+Reporte de consumo de insumos.
+
+Panel estadístico.
+
+Diseño de usuarios.
+
+Diseño de perfiles y permisos.
+
+Diseño de vehículos.
+
+Diseño de historial de clientes.
+
+Diseño de auditoría.
+
+Diseño de backups.
+
+Pruebas de integración.
+
+Pruebas de seguridad.
+
+Manual técnico.
+
+Manual de usuario.
+
+Documentación final.
+9. Actividades adicionales de cierre del proyecto
+25/01/2027 – 01/02/2027
+Aunque el Sprint 5 finaliza el 25 de enero, tu documento establece una semana adicional para el cierre del proyecto.
+
+No recomiendo introducir nuevas funcionalidades durante esta semana.
+
+El objetivo será verificar que todo lo entregado está correctamente preparado.
+
+9.1. Tareas de cierre
+ID
+
+Actividad
+
+Descripción
+
+C-01
+
+Congelación del código
+
+No incorporar nuevas funcionalidades.
+
+C-02
+
+Revisión de errores
+
+Resolver los errores detectados durante el Sprint 5.
+
+C-03
+
+Validación de requisitos
+
+Comprobar que las funcionalidades programadas cumplen sus criterios de aceptación.
+
+C-04
+
+Revisión de base de datos
+
+Comprobar integridad de las relaciones y consistencia de los datos.
+
+C-05
+
+Revisión de documentación
+
+Verificar que los diagramas coinciden con el sistema desarrollado.
+
+C-06
+
+Preparación de instalación
+
+Comprobar que la aplicación puede ejecutarse desde cero.
+
+C-07
+
+Preparación de presentación
+
+Elaborar capturas de pantalla y demostraciones.
+
+C-08
+
+Entrega final
+
+Entregar código fuente, documentación y resultados de pruebas.
+
+9.2. Qué debes demostrar en la presentación final
+Mi recomendación es que prepares una demostración de unos 10-15 minutos.
+
+El orden podría ser:
+
+Presentar brevemente el problema que resuelve LockAgenda.
+
+Explicar la arquitectura utilizada.
+
+Mostrar el inicio de sesión.
+
+Mostrar la configuración de empresa.
+
+Registrar un insumo.
+
+Mostrar el inventario.
+
+Crear un cliente.
+
+Crear una cita.
+
+Asociar materiales.
+
+Mostrar cómo se reserva automáticamente el stock.
+
+Finalizar el trabajo.
+
+Mostrar cómo se descuentan automáticamente los materiales.
+
+Mostrar el reporte de trabajos.
+
+Mostrar el reporte de consumo.
+
+Mostrar el panel de estadísticas.
+
+Esta demostración es importante porque permite visualizar el funcionamiento completo del producto, en lugar de presentar funcionalidades aisladas.
+
+10. Resumen general de distribución de las historias de usuario
+Esta es la tabla que te recomiendo utilizar como referencia en Jira o en tu planificación de Scrum.
+
+HU
+
+Historia
+
+Sprint
+
+Tratamiento
+
+HU-01
+
+Inicio de sesión
+
+1
+
+Programar
+
+HU-02
+
+Cierre de sesión
+
+1
+
+Programar
+
+HU-03
+
+CRUD de usuarios
+
+5
+
+Diseñar
+
+HU-04
+
+Perfiles y permisos
+
+5
+
+Diseñar
+
+HU-05
+
+Asignación de perfil
+
+5
+
+Diseñar
+
+HU-06
+
+Configurar empresa
+
+1
+
+Programar
+
+HU-07
+
+Visualizar empresa
+
+1
+
+Programar
+
+HU-08
+
+CRUD de clientes
+
+2
+
+Programar parcialmente
+
+HU-09
+
+Gestión de vehículos
+
+5
+
+Diseñar
+
+HU-10
+
+Historial de cliente
+
+5
+
+Diseñar
+
+HU-11
+
+CRUD de insumos
+
+2
+
+Programar
+
+HU-12
+
+CRUD de categorías
+
+2
+
+Programar
+
+HU-13
+
+Ajuste de inventario
+
+2
+
+Programar
+
+HU-14
+
+Catálogo de servicios
+
+2
+
+Programar
+
+HU-15
+
+Agendar cita
+
+3
+
+Programar
+
+HU-16
+
+Asignar insumos
+
+3
+
+Programar
+
+HU-17
+
+Reprogramar/cancelar
+
+3
+
+Programar
+
+HU-18
+
+Finalizar trabajo
+
+4
+
+Programar
+
+HU-19
+
+Reserva automática
+
+3
+
+Programar
+
+HU-20
+
+Descuento automático
+
+4
+
+Programar
+
+HU-21
+
+Reporte de trabajos
+
+4
+
+Programar
+
+HU-22
+
+Reporte de consumo
+
+5
+
+Programar
+
+HU-23
+
+Panel de estadísticas
+
+5
+
+Programar
+
+HU-24
+
+Registro de auditoría
+
+4
+
+Diseñar
+
+HU-25
+
+Consulta de logs
+
+5
+
+Diseñar
+
+HU-26
+
+Backup manual
+
+5
+
+Diseñar
+
+Importante: las historias HU-03, HU-04 y HU-05 deben tener implementada la parte mínima necesaria para que funcione la autenticación y el control de acceso por perfil. La clasificación «Diseñar» significa que no se construirá su módulo avanzado completo, no que debamos prescindir de sus dependencias técnicas.
+
+11. Tareas técnicas adicionales que no aparecen en el Product Backlog
+Este apartado es importante porque las historias de usuario describen lo que necesita el usuario, pero no siempre incluyen todo el trabajo técnico necesario para desarrollar esas funcionalidades.
+
+Por ejemplo, el Product Backlog dice que se debe crear una cita, pero no incluye explícitamente la tarea de crear la conexión con SQLite, preparar las plantillas HTML o escribir las pruebas automatizadas.
+
+Estas tareas también deben planificarse.
+
+ID
+
+Tarea técnica
+
+Sprint
+
+T-01
+
+Preparación del entorno Python
+
+1
+
+T-02
+
+Creación del repositorio Git
+
+1
+
+T-03
+
+Diseño de arquitectura MVC
+
+1
+
+T-04
+
+Creación de conexión SQLite
+
+1
+
+T-05
+
+Creación de estructura de carpetas
+
+1
+
+T-06
+
+Diseño del diagrama ER
+
+1
+
+T-07
+
+Elaboración del diccionario de datos
+
+1-2
+
+T-08
+
+Diseño de interfaz general
+
+1
+
+T-09
+
+Implementación de sesiones Flask
+
+1
+
+T-10
+
+Implementación de protección de rutas
+
+1
+
+T-11
+
+Implementación de transacciones SQL
+
+2-3
+
+T-12
+
+Implementación de validaciones de formularios
+
+1-5
+
+T-13
+
+Diseño de servicios de negocio
+
+2
+
+T-14
+
+Implementación de gestión de errores
+
+1-5
+
+T-15
+
+Implementación de mensajes de confirmación
+
+1-5
+
+T-16
+
+Implementación de exportación CSV
+
+4-5
+
+T-17
+
+Implementación de gráficos
+
+5
+
+T-18
+
+Pruebas unitarias
+
+1-5
+
+T-19
+
+Pruebas funcionales
+
+1-5
+
+T-20
+
+Pruebas de integración
+
+3-5
+
+T-21
+
+Revisión de seguridad
+
+5
+
+T-22
+
+Manual técnico
+
+5
+
+T-23
+
+Manual de usuario
+
+5
+
+T-24
+
+Preparación de presentación
+
+Cierre
+
+Las tareas técnicas deben estar vinculadas a las historias de usuario correspondientes en Jira. No deben confundirse con historias de usuario adicionales.
+
+12. Reglas de desarrollo que debes respetar durante todo el proyecto
+Hay una serie de decisiones técnicas que te recomiendo adoptar desde el principio para evitar problemas difíciles de solucionar posteriormente.
+
+12.1. No mezclar HTML con consultas SQL
+Un error habitual al empezar con Flask es introducir toda la lógica de la aplicación dentro de un único archivo.
+
+Por ejemplo, no deberías tener un archivo app.py con 1.000 líneas que contenga todas las consultas SQL, formularios y operaciones.
+
+Mantén las responsabilidades separadas:
+
+HTML: mostrar información.
+
+Controladores: recibir peticiones.
+
+Servicios: ejecutar reglas de negocio.
+
+Modelos y acceso a datos: consultar SQLite.
+
+12.2. Utilizar siempre claves foráneas
+Por ejemplo, una cita no debería poder relacionarse con un cliente que no existe.
+
+SQLite permite comprobarlo mediante las claves foráneas, pero recuerda que debes activar PRAGMA foreign_keys = ON en cada conexión.
+
+12.3. No eliminar información histórica
+Para clientes, usuarios, insumos y servicios que ya estén relacionados con registros históricos, es preferible utilizar bajas lógicas.
+
+Esto evitará problemas con los reportes y el historial de movimientos.
+
+12.4. No duplicar las operaciones de inventario
+La reserva y el descuento deben estar centralizados en funciones específicas.
+
+Por ejemplo:
+
+reservar_insumos()
+descontar_insumos()
+liberar_reservas()
+
+No copies la lógica de estas operaciones en diferentes controladores.
+
+12.5. Utilizar Git durante todo el proyecto
+No esperes hasta el final para guardar el código.
+
+Cada vez que termines una funcionalidad y compruebes que funciona, realiza un commit.
+
+Ejemplo:
+
+git add .
+git commit -m "Implementar login de usuarios"
+
+Puedes utilizar una rama por funcionalidad si te resulta cómodo, aunque para un proyecto individual pequeño también puedes trabajar con una rama principal y commits frecuentes.
+
+12.6. No desarrollar sin probar
+Cada funcionalidad debe tener sus pruebas.
+
+Por ejemplo, cuando termines el CRUD de insumos:
+
+Comprueba que crea registros.
+
+Comprueba que recupera registros.
+
+Comprueba que modifica registros.
+
+Comprueba que realiza bajas correctamente.
+
+No avances al siguiente módulo si el anterior presenta errores importantes.
+
+13. Priorización: qué debes aprender antes de cada sprint
+Como tu experiencia actual se limita a conocimientos básicos de Python y SQL, te recomiendo aprender las tecnologías de manera progresiva.
+
+No necesitas dominar Flask antes de comenzar el proyecto.
+
+Sprint
+
+Conocimientos necesarios
+
+1
+
+Python básico, entorno virtual, Git, Flask, HTML básico, SQLite
+
+2
+
+SQL CRUD, claves primarias, claves foráneas, formularios Flask
+
+3
+
+Relaciones SQL, sesiones, transacciones, lógica de negocio
+
+4
+
+Funciones Python, consultas JOIN, agregaciones SQL, pytest
+
+5
+
+Consultas SQL avanzadas, gráficos, exportación CSV, pruebas de integración
+
+Orden de aprendizaje recomendado
+
+Aprender a crear variables, funciones, condicionales y bucles en Python.
+Aprender a crear tablas y ejecutar operaciones CRUD en SQLite.
+Aprender a crear rutas y formularios en Flask.
+Aprender a mostrar datos de SQLite en HTML.
+Aprender a relacionar tablas mediante claves foráneas.
+Aprender a utilizar transacciones SQL.
+Aprender a realizar pruebas con pytest.
+Mi recomendación es que no intentes aprender todo el lenguaje Python, todo SQL y todo Flask antes de comenzar. Aprende lo necesario para completar cada tarea y aplica inmediatamente lo aprendido.
+
+14. Riesgos principales y cómo evitarlos
+Al tratarse de tu primer proyecto, considero importante identificar los riesgos que pueden provocar retrasos.
+
+Riesgo
+
+Consecuencia
+
+Solución
+
+Intentar desarrollar todas las HU
+
+Proyecto demasiado grande
+
+Respetar el alcance del 20 %
+
+No diseñar la BD antes de programar
+
+Cambios constantes
+
+Aprobar el modelo ER inicialmente
+
+Mezclar toda la lógica
+
+Código difícil de mantener
+
+Arquitectura MVC por capas
+
+No controlar las reservas
+
+Stock incorrecto
+
+Transacciones SQL
+
+Descontar dos veces
+
+Pérdida de inventario
+
+Validar estado de la cita
+
+Empezar reportes demasiado pronto
+
+Falta de datos
+
+Desarrollarlos después del circuito operativo
+
+Dejar pruebas para el final
+
+Errores difíciles de localizar
+
+Probar cada funcionalidad
+
+No guardar versiones
+
+Pérdida de código
+
+Utilizar Git frecuentemente
+
+Introducir nuevas funciones en el último sprint
+
+Retrasos
+
+Congelar funcionalidades antes del cierre
+
+Hay tres riesgos que considero especialmente importantes:
+
+Primero: el control de stock. Es la funcionalidad más delicada del proyecto porque relaciona citas, materiales, movimientos y estados.
+
+Segundo: el diseño de la base de datos. Si se diseña incorrectamente, tendrás que modificar numerosas consultas cuando llegues a la agenda.
+
+Tercero: el exceso de funcionalidades. No intentes convertir LockAgenda en un ERP completo. El objetivo académico es demostrar el desarrollo de los módulos seleccionados, no construir todos los módulos que podría necesitar una cerrajería real.
+
+15. Criterios de finalización del proyecto
+Para considerar que LockAgenda está terminado, recomiendo establecer los siguientes criterios:
+
+Área
+
+Condición para considerar finalizado
+
+Autenticación
+
+Login y logout funcionan correctamente
+
+Seguridad
+
+Las rutas protegidas requieren autenticación
+
+Empresa
+
+Se pueden registrar y consultar los datos
+
+Inventario
+
+Se pueden gestionar insumos y existencias
+
+Categorías
+
+Se pueden clasificar los insumos
+
+Servicios
+
+Se pueden gestionar los servicios disponibles
+
+Clientes
+
+Se pueden registrar y seleccionar clientes
+
+Agenda
+
+Se pueden crear, modificar y cancelar citas
+
+Reservas
+
+El sistema reserva los insumos automáticamente
+
+Finalización
+
+Se pueden finalizar trabajos
+
+Descuentos
+
+El sistema descuenta el stock correctamente
+
+Reportes
+
+Los dos reportes se generan y exportan
+
+Estadísticas
+
+Los gráficos reflejan los datos almacenados
+
+Pruebas
+
+Los casos principales han sido ejecutados
+
+Documentación
+
+Los diagramas y manuales están preparados
+
+Mi recomendación final
+La planificación propuesta permite construir LockAgenda sin utilizar tecnologías innecesariamente complejas y respetando la arquitectura y las tecnologías de tu documento.
+
+Sin embargo, haría una precisión académica importante: no afirmaría que el 20 % del proyecto equivale exactamente a las historias de usuario programadas. El 20 % indicado en tu documento es una estimación del alcance de programación y no una proporción matemática de puntos de historia.
+
+La selección de módulos es la que debe justificar qué se implementa y qué se deja documentado.
+
+Además, hay una pequeña diferencia que convendría corregir en el Product Backlog antes de presentarlo: HU-07 indica que los datos de empresa deben visualizarse en la interfaz, mientras que su prueba menciona el encabezado de los reportes. Lo correcto sería comprobar ambos lugares si se pretende cumplir las dos expectativas.
+
+El orden de trabajo que debes tener siempre presente es:
+
+La secuencia de desarrollo
+Diseñar la funcionalidad.
+Diseñar o revisar las tablas necesarias.
+Programar la lógica en Python.
+Programar la conexión con Flask.
+Crear la interfaz HTML y CSS.
+Probar la funcionalidad.
+Corregir errores.
+Documentar y guardar la versión en Git.
+Si sigues esta secuencia y no intentas programar varios módulos simultáneamente sin haber terminado sus dependencias, tendrás una metodología mucho más sencilla de seguir.
+
