@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Configuración de empresa</h1>
+
+<form
+    method="POST"
+    action="{{ url_for('empresa.empresa') }}"
+    enctype="multipart/form-data"
+>
+
+    <label>Razón social *</label>
+
+    <input
+        type="text"
+        name="razon_social"
+        value="{{ empresa.razon_social if empresa else '' }}"
+        required
+    >
+
+    <label>Identificación fiscal</label>
+
+    <input
+        type="text"
+        name="identificacion_fiscal"
+        value="{{ empresa.identificacion_fiscal if empresa else '' }}"
+    >
+
+    <label>Dirección</label>
+
+    <input
+        type="text"
+        name="direccion"
+        value="{{ empresa.direccion if empresa else '' }}"
+    >
+
+    <label>Teléfono</label>
+
+    <input
+        type="text"
+        name="telefono"
+        value="{{ empresa.telefono if empresa else '' }}"
+    >
+
+    <label>Email</label>
+
+    <input
+        type="email"
+        name="email"
+        value="{{ empresa.email if empresa else '' }}"
+    >
+
+    <label>Logotipo</label>
+
+    <input
+        type="file"
+        name="logo"
+        accept=".png,.jpg,.jpeg,.webp"
+    >
+
+    {% if empresa and empresa.logo %}
+
+        <p>Logotipo actual:</p>
+
+        <img
+            src="{{ url_for('static', filename='uploads/logos/' ~ empresa.logo) }}"
+            alt="Logotipo de empresa"
+            width="150"
+        >
+
+    {% endif %}
+
+    <button type="submit">
+        Guardar configuración
+    </button>
+
+</form>
+
+{% endblock %}
