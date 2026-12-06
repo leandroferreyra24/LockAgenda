@@ -359,3 +359,209 @@ input:focus-visible {
         transition: none !important;
     }
 }
+
+/* --------------------------------------------------------------------------
+   Listados (tabla)
+   -------------------------------------------------------------------------- */
+
+.cabecera-listado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.cabecera-listado h1 {
+    margin: 0;
+}
+
+/* Tarjeta blanca que envuelve toda la tabla */
+.tabla-contenedor {
+    background-color: var(--superficie);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-grande);
+    overflow-x: auto;
+}
+
+.tabla {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.tabla th,
+.tabla td {
+    padding: 14px 20px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--linea);
+}
+
+.tabla thead th {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--tinta-suave);
+    background-color: #f8faf9;
+}
+
+.tabla tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla tbody tr:hover {
+    background-color: #f8faf9;
+}
+
+.tabla .acciones {
+    text-align: right;
+    white-space: nowrap;
+    width: 1%;
+}
+
+.tabla .vacio {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--tinta-suave);
+}
+
+.acciones-grupo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* El formulario de "Dar de baja" no debe heredar el estilo de tarjeta */
+.tabla form {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    max-width: none;
+}
+
+/* Botones */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: var(--acento);
+    border-radius: var(--radio);
+    text-decoration: none;
+    transition: background-color 0.15s;
+}
+
+.btn:hover {
+    background-color: var(--acento-hover);
+}
+
+.btn-tabla {
+    display: inline-block;
+    margin: 0;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--tinta);
+    background-color: var(--superficie);
+    border: 1px solid var(--linea-fuerte);
+    border-radius: var(--radio);
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.btn-tabla:hover {
+    color: var(--acento);
+    border-color: var(--acento);
+    background-color: var(--superficie);
+}
+
+.btn-peligro {
+    color: var(--error);
+}
+
+.btn-peligro:hover {
+    color: var(--error);
+    border-color: var(--error);
+    background-color: var(--error-suave);
+}
+
+/* --------------------------------------------------------------------------
+   Ficha de detalle
+   -------------------------------------------------------------------------- */
+
+.ficha {
+    background-color: var(--superficie);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-grande);
+}
+
+.ficha-datos {
+    margin: 0;
+}
+
+.ficha-fila {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 8px 24px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--linea);
+}
+
+.ficha-fila:last-child {
+    border-bottom: none;
+}
+
+.ficha-fila dt {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--tinta-suave);
+    padding-top: 3px;
+}
+
+.ficha-fila dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.ficha-fila .texto-largo {
+    white-space: pre-wrap;
+}
+
+.btn-secundario {
+    display: inline-block;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--tinta);
+    background-color: var(--superficie);
+    border: 1px solid var(--linea-fuerte);
+    border-radius: var(--radio);
+    text-decoration: none;
+    transition: border-color 0.15s, color 0.15s;
+}
+
+.btn-secundario:hover {
+    color: var(--acento);
+    border-color: var(--acento);
+}
+
+@media (max-width: 600px) {
+    .ficha-fila {
+        grid-template-columns: 1fr;
+        gap: 2px;
+        padding: 14px 20px;
+    }
+}

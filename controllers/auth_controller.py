@@ -39,7 +39,27 @@ def login():
             flash("Credenciales incorrectas", "error")
 
     return render_template("login.html")
+# Decorador para requerir inicio de sesión
 
+def login_required(function):
+
+    from functools import wraps
+
+    @wraps(function)
+    def wrapper(*args, **kwargs):
+
+        if "usuario_id" not in session:
+
+            flash(
+                "Debes iniciar sesión para acceder.",
+                "error"
+            )
+
+            return redirect(url_for("auth.login"))
+
+        return function(*args, **kwargs)
+
+    return wrapper
 
 # Ruta para cerrar sesión
 @auth_bp.route("/logout")

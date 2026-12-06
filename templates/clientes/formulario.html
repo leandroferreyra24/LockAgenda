@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>
+    {{ 'Nuevo cliente' if es_nuevo else 'Editar cliente' }}
+</h1>
+
+<form method="POST">
+
+    <label>Nombre completo *</label>
+
+    <input
+        type="text"
+        name="nombre"
+        value="{{ cliente.nombre if cliente else '' }}"
+        required
+    >
+
+    <label>Teléfono *</label>
+
+    <input
+        type="text"
+        name="telefono"
+        value="{{ cliente.telefono if cliente else '' }}"
+        required
+    >
+
+    <label>Email *</label>
+
+    <input
+        type="email"
+        name="email"
+        value="{{ cliente.email if cliente else '' }}"
+        required
+    >
+
+    <label>Dirección</label>
+
+    <input
+        type="text"
+        name="direccion"
+        value="{{ cliente.direccion if cliente else '' }}"
+    >
+
+    <label>Observaciones</label>
+
+    <textarea name="observaciones">{{ cliente.observaciones if cliente else '' }}</textarea>
+
+    <button type="submit">
+        Guardar cliente
+    </button>
+
+    <a href="{{ url_for('clientes.listado') if es_nuevo else url_for('clientes.ver', cliente_id=cliente_id) }}">
+    Cancelar
+    </a>
+
+</form>
+
+{% endblock %}

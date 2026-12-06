@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Gestión de categorías</h1>
+
+<h2>Nueva categoría</h2>
+
+<form method="POST"
+      action="{{ url_for('categorias.guardar') }}">
+
+    <label>Nombre*</label>
+
+    <input
+        type="text"
+        name="nombre"
+        required
+    >
+
+    <label>Descripción</label>
+
+    <textarea name="descripcion"></textarea>
+
+    <button type="submit">
+        Guardar categoría
+    </button>
+
+</form>
+
+
+<h2>Categorías registradas</h2>
+
+<table>
+
+    <tr>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Acciones</th>
+    </tr>
+
+    {% for categoria in categorias %}
+
+    <tr>
+
+        <td>{{ categoria.nombre }}</td>
+
+        <td>{{ categoria.descripcion }}</td>
+
+        <td>
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'categorias.baja',
+                    categoria_id=categoria.id
+                ) }}"
+            >
+
+                <button type="submit">
+                    Dar de baja
+                </button>
+
+            </form>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

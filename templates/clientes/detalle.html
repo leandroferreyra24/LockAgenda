@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="cabecera-listado">
+    <h1>Ficha del cliente</h1>
+
+    <div class="acciones-grupo">
+        <a class="btn-secundario" href="{{ url_for('clientes.listado') }}">
+            Volver al listado
+        </a>
+
+        <a class="btn" href="{{ url_for('clientes.editar', cliente_id=cliente.id) }}">
+            Editar
+        </a>
+    </div>
+</div>
+
+<div class="ficha">
+
+    <dl class="ficha-datos">
+
+        <div class="ficha-fila">
+            <dt>Nombre</dt>
+            <dd>{{ cliente.nombre }}</dd>
+        </div>
+
+        <div class="ficha-fila">
+            <dt>Teléfono</dt>
+            <dd>{{ cliente.telefono or '-' }}</dd>
+        </div>
+
+        <div class="ficha-fila">
+            <dt>Email</dt>
+            <dd>{{ cliente.email or '-' }}</dd>
+        </div>
+
+        <div class="ficha-fila">
+            <dt>Dirección</dt>
+            <dd>{{ cliente.direccion or '-' }}</dd>
+        </div>
+
+        <div class="ficha-fila">
+            <dt>Observaciones</dt>
+            <dd class="texto-largo">{{ cliente.observaciones or '-' }}</dd>
+        </div>
+
+        <div class="ficha-fila">
+            <dt>Fecha de creación</dt>
+            <dd>{{ fecha_creacion }}</dd>
+        </div>
+
+    </dl>
+
+</div>
+
+{% endblock %}

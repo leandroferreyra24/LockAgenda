@@ -9,6 +9,10 @@ from models.empresa_model import obtener_empresa
 from controllers.auth_controller import auth_bp
 from controllers.main_controller import main_bp
 from controllers.empresa_controller import empresa_bp
+from controllers.cliente_controller import clientes_bp
+from controllers.categoria_controller import categorias_bp
+
+
 
 
 def create_app():
@@ -34,7 +38,9 @@ def create_app():
     app.register_blueprint(auth_bp)
     app.register_blueprint(main_bp)
     app.register_blueprint(empresa_bp)
-
+    app.register_blueprint(clientes_bp)
+    app.register_blueprint(categorias_bp)
+    
     return app
 
 
