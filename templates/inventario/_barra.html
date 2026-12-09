@@ -1,0 +1,5 @@
+<nav class="barra-herramientas" aria-label="Herramientas de inventario">
+    <a class="btn-barra{{ ' activo' if seccion == 'insumos' }}" href="{{ url_for('insumos.listado') }}">Insumos</a>
+    <a class="btn-barra{{ ' activo' if seccion == 'ajuste' }}" href="{{ url_for('movimientos.ajuste') }}">Ajustar stock</a>
+    <a class="btn-barra{{ ' activo' if seccion == 'historial' }}" href="{{ url_for('movimientos.historial') }}">Historial de movimientos</a>
+</nav>

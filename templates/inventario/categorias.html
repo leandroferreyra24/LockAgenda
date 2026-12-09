@@ -2,72 +2,65 @@
 
 {% block content %}
 
-<h1>Gestión de categorías</h1>
+<div class="cabecera-listado">
+    <h1>Gestión de categorías</h1>
 
-<h2>Nueva categoría</h2>
+    <a class="btn" href="{{ url_for('categorias.nueva') }}">
+        + Nueva categoría
+    </a>
+</div>
 
-<form method="POST"
-      action="{{ url_for('categorias.guardar') }}">
+<div class="tabla-contenedor">
 
-    <label>Nombre*</label>
+    <table class="tabla">
 
-    <input
-        type="text"
-        name="nombre"
-        required
-    >
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th class="acciones">Acciones</th>
+            </tr>
+        </thead>
 
-    <label>Descripción</label>
+        <tbody>
 
-    <textarea name="descripcion"></textarea>
+            {% for categoria in categorias %}
 
-    <button type="submit">
-        Guardar categoría
-    </button>
+            <tr>
+                <td>{{ categoria.nombre }}</td>
+                <td class="secundario">{{ categoria.descripcion or '-' }}</td>
 
-</form>
+                <td class="acciones">
+                    <div class="acciones-grupo">
 
+                        <form method="POST"
+                              action="{{ url_for('categorias.baja', categoria_id=categoria.id) }}"
+                              onsubmit="return confirm('¿Seguro que quieres dar de baja esta categoría?');">
 
-<h2>Categorías registradas</h2>
+                            <button type="submit" class="btn-tabla btn-peligro">
+                                Dar de baja
+                            </button>
 
-<table>
+                        </form>
 
-    <tr>
-        <th>Nombre</th>
-        <th>Descripción</th>
-        <th>Acciones</th>
-    </tr>
+                    </div>
+                </td>
+            </tr>
 
-    {% for categoria in categorias %}
+            {% else %}
 
-    <tr>
+            <tr>
+                <td colspan="3" class="vacio">
+                    No hay categorías registradas.
+                </td>
+            </tr>
 
-        <td>{{ categoria.nombre }}</td>
+            {% endfor %}
 
-        <td>{{ categoria.descripcion }}</td>
+        </tbody>
 
-        <td>
+    </table>
 
-            <form
-                method="POST"
-                action="{{ url_for(
-                    'categorias.baja',
-                    categoria_id=categoria.id
-                ) }}"
-            >
-
-                <button type="submit">
-                    Dar de baja
-                </button>
-
-            </form>
-
-        </td>
-
-    </tr>
-
-    {% endfor %}
-
-</table>
+</div>
 
 {% endblock %}

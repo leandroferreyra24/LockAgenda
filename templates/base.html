@@ -44,8 +44,11 @@
     {% if session.get("usuario_id") %}
     <nav class="nav-links">
         <a href="{{ url_for('main.dashboard') }}">Inicio</a>
-        <a href="{{ url_for('empresa.empresa') }}">Empresa</a>
         <a href="{{ url_for('clientes.listado') }}">Clientes</a>
+        <a href="{{ url_for('insumos.listado') }}">Inventario</a>
+        <a href="{{ url_for('categorias.listado') }}">Categorías</a>
+        <a href="{{ url_for('servicios.listado') }}">Servicios</a>
+        <a href="{{ url_for('empresa.empresa') }}">Empresa</a>
     </nav>
     {% endif %}
 

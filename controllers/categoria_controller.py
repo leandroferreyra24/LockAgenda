@@ -29,6 +29,13 @@ def listado():
     )
 
 
+@categorias_bp.route("/nueva")
+@login_required
+def nueva():
+
+    return render_template("inventario/categoria_formulario.html")
+
+
 @categorias_bp.route("/guardar", methods=["POST"])
 @login_required
 def guardar():
@@ -47,7 +54,7 @@ def guardar():
 
         flash("El nombre es obligatorio.", "error")
 
-        return redirect(url_for("categorias.listado"))
+        return redirect(url_for("categorias.nueva"))
 
     try:
 
@@ -74,6 +81,8 @@ def guardar():
             "No se pudo guardar la categoría. Comprueba que no exista otra con el mismo nombre.",
             "error"
         )
+
+        return redirect(url_for("categorias.nueva"))
 
     return redirect(url_for("categorias.listado"))
 

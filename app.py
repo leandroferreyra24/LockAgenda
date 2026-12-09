@@ -1,6 +1,6 @@
 import os
 
-from flask import Flask
+from flask import Flask, app
 from config import Config
 from database import close_db
 from models.empresa_model import obtener_empresa
@@ -11,6 +11,10 @@ from controllers.main_controller import main_bp
 from controllers.empresa_controller import empresa_bp
 from controllers.cliente_controller import clientes_bp
 from controllers.categoria_controller import categorias_bp
+from controllers.insumo_controller import insumos_bp
+from controllers.movimiento_controller import movimientos_bp
+from controllers.servicio_controller import servicios_bp
+
 
 
 
@@ -40,7 +44,9 @@ def create_app():
     app.register_blueprint(empresa_bp)
     app.register_blueprint(clientes_bp)
     app.register_blueprint(categorias_bp)
-    
+    app.register_blueprint(insumos_bp)
+
+
     return app
 
 
