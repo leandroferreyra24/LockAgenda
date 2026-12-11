@@ -45,7 +45,8 @@ def create_app():
     app.register_blueprint(clientes_bp)
     app.register_blueprint(categorias_bp)
     app.register_blueprint(insumos_bp)
-
+    app.register_blueprint(movimientos_bp)
+    app.register_blueprint(servicios_bp)
 
     return app
 

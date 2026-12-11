@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% set seccion = 'ajuste' %}
+
+<div class="cabecera-listado">
+    <h1>Ajuste de inventario</h1>
+</div>
+
+{% include "inventario/_barra.html" %}
+
+<form method="POST">
+
+    <label>Insumo</label>
+
+    <select name="insumo_id" required>
+
+        <option value="">Seleccionar insumo</option>
+
+        {% for insumo in insumos %}
+
+        <option value="{{ insumo.id }}">
+
+            {{ insumo.nombre }}
+
+            - Stock: {{ insumo.stock_actual }}
+
+        </option>
+
+        {% endfor %}
+
+    </select>
+
+
+    <label>Tipo de movimiento</label>
+
+    <select name="tipo" required>
+
+        <option value="ENTRADA">
+            Entrada de stock
+        </option>
+
+        <option value="AJUSTE">
+            Ajuste de inventario
+        </option>
+
+    </select>
+
+
+    <label>Cantidad</label>
+
+    <input
+        type="number"
+        name="cantidad"
+        required
+    >
+
+    <p class="ayuda">
+        Para una entrada introduce una cantidad positiva.
+        Para un ajuste puedes introducir un valor positivo
+        o negativo.
+    </p>
+
+
+    <label>Motivo</label>
+
+    <textarea
+        name="motivo"
+        required
+    ></textarea>
+
+
+    <div class="form-acciones">
+        <button type="submit">
+            Registrar movimiento
+        </button>
+
+        <a class="btn-secundario" href="{{ url_for('insumos.listado') }}">
+            Cancelar
+        </a>
+    </div>
+
+</form>
+
+{% endblock %}

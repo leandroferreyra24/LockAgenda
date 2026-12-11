@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="cabecera-listado">
+    <h1>Catálogo de servicios</h1>
+
+    <a class="btn" href="{{ url_for('servicios.nuevo') }}">
+        + Nuevo servicio
+    </a>
+</div>
+
+<div class="tabla-contenedor">
+
+    <table class="tabla">
+
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th class="num">Tarifa</th>
+                <th class="acciones">Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for servicio in servicios %}
+
+            <tr>
+                <td>{{ servicio.nombre }}</td>
+                <td class="secundario">{{ servicio.descripcion or '-' }}</td>
+                <td class="num nowrap">{{ "%.2f"|format(servicio.tarifa) }} €</td>
+
+                <td class="acciones">
+                    <div class="acciones-grupo">
+
+                        <a class="btn-tabla"
+                           href="{{ url_for('servicios.editar', servicio_id=servicio.id) }}">
+                            Editar
+                        </a>
+
+                        <form method="POST"
+                              action="{{ url_for('servicios.baja', servicio_id=servicio.id) }}"
+                              onsubmit="return confirm('¿Seguro que quieres dar de baja este servicio?');">
+
+                            <button type="submit" class="btn-tabla btn-peligro">
+                                Dar de baja
+                            </button>
+
+                        </form>
+
+                    </div>
+                </td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="4" class="vacio">
+                    No hay servicios registrados.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

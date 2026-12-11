@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="cabecera-listado">
+    <h1>
+        {{ 'Editar servicio' if servicio else 'Nuevo servicio' }}
+    </h1>
+</div>
+
+<form method="POST">
+
+    <label>Nombre del servicio</label>
+
+    <input
+        type="text"
+        name="nombre"
+        value="{{ servicio.nombre if servicio else '' }}"
+        required
+    >
+
+    <label>Descripción</label>
+
+    <textarea name="descripcion">{{ servicio.descripcion if servicio else '' }}</textarea>
+
+    <label>Tarifa (€)</label>
+
+    <input
+        type="number"
+        name="tarifa"
+        step="0.01"
+        min="0"
+        value="{{ servicio.tarifa if servicio else '0.00' }}"
+        required
+    >
+
+    <div class="form-acciones">
+        <button type="submit">
+            Guardar servicio
+        </button>
+
+        <a class="btn-secundario" href="{{ url_for('servicios.listado') }}">
+            Cancelar
+        </a>
+    </div>
+
+</form>
+
+{% endblock %}

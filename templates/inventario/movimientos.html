@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% set seccion = 'historial' %}
+
+<div class="cabecera-listado">
+    <h1>Historial de movimientos</h1>
+
+    <a class="btn" href="{{ url_for('movimientos.ajuste') }}">
+        + Ajustar stock
+    </a>
+</div>
+
+{% include "inventario/_barra.html" %}
+
+<div class="tabla-contenedor">
+
+    <table class="tabla densa">
+
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Insumo</th>
+                <th>Usuario</th>
+                <th>Tipo</th>
+                <th class="num">Cantidad</th>
+                <th class="num">Stock</th>
+                <th>Motivo</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for movimiento in movimientos %}
+
+            <tr>
+                <td class="secundario nowrap">{{ movimiento.fecha[:16] }}</td>
+                <td>{{ movimiento.insumo_nombre }}</td>
+                <td class="secundario">{{ movimiento.usuario_nombre }}</td>
+                <td><span class="insignia">{{ movimiento.tipo }}</span></td>
+                <td class="num">{{ movimiento.cantidad }}</td>
+                <td class="num">{{ movimiento.stock_anterior }} → {{ movimiento.stock_nuevo }}</td>
+                <td class="texto-ancho">{{ movimiento.motivo }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="7" class="vacio">
+                    No hay movimientos registrados.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
