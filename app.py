@@ -22,7 +22,7 @@ from controllers.servicio_controller import servicios_bp
 def create_app():
 
     app = Flask(__name__)
-
+   
     # Cargar configuración
     app.config.from_object(Config)
 
