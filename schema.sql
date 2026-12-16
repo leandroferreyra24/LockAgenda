@@ -178,6 +178,80 @@ CREATE TABLE IF NOT EXISTS servicios (
 
 
 -- ======================================
+-- TABLA CITAS
+-- ======================================
+
+CREATE TABLE IF NOT EXISTS citas (
+
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    cliente_id INTEGER NOT NULL,
+
+    servicio_id INTEGER NOT NULL,
+
+    usuario_id INTEGER NOT NULL,
+
+    fecha TEXT NOT NULL,
+
+    hora TEXT NOT NULL,
+
+    duracion_minutos INTEGER NOT NULL DEFAULT 60,
+
+    descripcion TEXT,
+
+    estado TEXT NOT NULL DEFAULT 'CONFIRMADA',
+
+    fecha_creacion TEXT DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (cliente_id)
+        REFERENCES clientes(id),
+
+    FOREIGN KEY (servicio_id)
+        REFERENCES servicios(id),
+
+    FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(id),
+
+    CHECK (
+        estado IN (
+            'CONFIRMADA',
+            'CANCELADA',
+            'FINALIZADA'
+        )
+    ),
+
+    CHECK (duracion_minutos > 0),
+
+    UNIQUE (usuario_id, fecha, hora)
+);
+
+-- ======================================
+-- TABLA CITA_INSUMOS
+-- ======================================
+
+
+CREATE TABLE IF NOT EXISTS cita_insumos (
+
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    cita_id INTEGER NOT NULL,
+
+    insumo_id INTEGER NOT NULL,
+
+    cantidad INTEGER NOT NULL,
+
+    FOREIGN KEY (cita_id)
+        REFERENCES citas(id),
+
+    FOREIGN KEY (insumo_id)
+        REFERENCES insumos(id),
+
+    CHECK (cantidad > 0),
+
+    UNIQUE (cita_id, insumo_id)
+);
+
+-- ======================================
 -- INDICES
 -- ======================================
 
@@ -195,3 +269,12 @@ ON movimientos(fecha);
 
 CREATE INDEX IF NOT EXISTS idx_servicios_nombre
 ON servicios(nombre);
+
+CREATE INDEX IF NOT EXISTS idx_citas_fecha
+ON citas(fecha);
+
+CREATE INDEX IF NOT EXISTS idx_citas_usuario_fecha
+ON citas(usuario_id, fecha);
+
+CREATE INDEX IF NOT EXISTS idx_cita_insumos_cita
+ON cita_insumos(cita_id);

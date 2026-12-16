@@ -14,6 +14,7 @@ from controllers.categoria_controller import categorias_bp
 from controllers.insumo_controller import insumos_bp
 from controllers.movimiento_controller import movimientos_bp
 from controllers.servicio_controller import servicios_bp
+from controllers.cita_controller import citas_bp
 
 
 
@@ -47,6 +48,7 @@ def create_app():
     app.register_blueprint(insumos_bp)
     app.register_blueprint(movimientos_bp)
     app.register_blueprint(servicios_bp)
+    app.register_blueprint(citas_bp)
 
     return app
 

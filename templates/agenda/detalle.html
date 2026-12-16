@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="cabecera-listado">
+    <h1>Detalle de la cita</h1>
+
+    <a class="btn-secundario" href="{{ url_for('citas.listado') }}">
+        Volver a la agenda
+    </a>
+</div>
+
+<div class="ficha">
+    <dl class="ficha-datos">
+        {% for etiqueta, valor in [
+            ('Número de cita', cita.id),
+            ('Cliente', cita.cliente_nombre),
+            ('Teléfono', cita.cliente_telefono),
+            ('Servicio', cita.servicio_nombre),
+            ('Empleado', cita.empleado_nombre ~ ' ' ~ (cita.empleado_apellido or '')),
+            ('Fecha', cita.fecha),
+            ('Hora', cita.hora),
+            ('Duración', cita.duracion_minutos ~ ' minutos'),
+            ('Descripción', cita.descripcion or 'Sin descripción'),
+            ('Estado', cita.estado|capitalize)
+        ] %}
+        <div class="ficha-fila">
+            <dt>{{ etiqueta }}</dt>
+            <dd>{{ valor }}</dd>
+        </div>
+        {% endfor %}
+    </dl>
+</div>
+
+{% endblock %}

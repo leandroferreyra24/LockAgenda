@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Nueva cita</h2>
+
+<form method="POST">
+
+    <label>Cliente</label>
+
+    <select name="cliente_id" required>
+
+        <option value="">Seleccionar cliente</option>
+
+        {% for cliente in clientes %}
+
+            <option value="{{ cliente.id }}">
+                {{ cliente.nombre }}
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+
+    <label>Servicio</label>
+
+    <select name="servicio_id" required>
+
+        <option value="">Seleccionar servicio</option>
+
+        {% for servicio in servicios %}
+
+            <option value="{{ servicio.id }}">
+                {{ servicio.nombre }}
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+
+    <label>Empleado</label>
+
+    <select name="usuario_id" required>
+
+        <option value="">Seleccionar empleado</option>
+
+        {% for usuario in usuarios %}
+
+            <option value="{{ usuario.id }}">
+                {{ usuario.email }}
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+
+    <label>Fecha</label>
+
+    <input
+        type="date"
+        name="fecha"
+        required
+    >
+
+
+    <label>Hora</label>
+
+    <input
+        type="time"
+        name="hora"
+        required
+    >
+
+
+    <label>Duración (minutos)</label>
+
+    <input
+        type="number"
+        name="duracion_minutos"
+        min="1"
+        value="60"
+        required
+    >
+
+
+    <label>Descripción</label>
+
+    <textarea name="descripcion"></textarea>
+
+
+    <button type="submit">
+        Guardar cita
+    </button>
+
+</form>
+
+{% endblock %}

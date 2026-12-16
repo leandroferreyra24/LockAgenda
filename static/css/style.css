@@ -740,3 +740,20 @@ form + h2 {
 .tabla .nowrap {
     white-space: nowrap;
 }
+
+/* Enlaces dentro de las tablas (p. ej. el cliente en la agenda) */
+.tabla td > a:not(.btn-tabla) {
+    color: var(--acento);
+    font-weight: 500;
+}
+
+/* Que las tablas densas quepan enteras, con sus botones, dentro del cuadro */
+.tabla.densa th,
+.tabla.densa td {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.tabla.densa thead th {
+    white-space: normal;
+}
