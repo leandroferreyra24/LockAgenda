@@ -103,3 +103,24 @@ def desactivar_insumo(insumo_id):
     """, (insumo_id,))
 
     db.commit()
+
+
+def listar_insumos_disponibles_para_reserva(db):
+    """
+    Devuelve insumos activos junto con el stock que todavía puede reservarse.
+    Se recibe db para reutilizar la conexión/transacción actual.
+    """
+    return db.execute("""
+        SELECT
+            i.id,
+            i.nombre,
+            i.precio,
+            i.stock_actual,
+            i.stock_reservado,
+            (i.stock_actual - i.stock_reservado) AS stock_disponible,
+            c.nombre AS categoria_nombre
+        FROM insumos i
+        INNER JOIN categorias c ON c.id = i.categoria_id
+        WHERE i.activo = 1
+        ORDER BY i.nombre
+    """).fetchall()
