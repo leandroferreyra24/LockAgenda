@@ -144,3 +144,62 @@ def detalle(cita_id):
     )
 
 
+@citas_bp.route("/reprogramar/<int:cita_id>", methods=["GET", "POST"])
+@login_required
+def reprogramar(cita_id):
+    db = get_db()
+    cita = agenda_service.obtener_cita(db, cita_id)
+
+    if cita is None:
+        flash("La cita solicitada no existe.", "warning")
+        return redirect(url_for("citas.listado"))
+
+    if request.method == "POST":
+        try:
+            fecha = (request.form.get("fecha") or "").strip()
+            hora = (request.form.get("hora") or "").strip()
+
+            if not fecha or not hora:
+                raise ValueError("Debes indicar la nueva fecha y hora.")
+
+            datetime.strptime(fecha, "%Y-%m-%d")
+            datetime.strptime(hora, "%H:%M")
+
+            agenda_service.reprogramar_cita(db, cita_id, fecha, hora)
+
+            flash("La cita se ha reprogramado correctamente. Sus reservas se mantienen.", "success")
+            return redirect(url_for("citas.detalle", cita_id=cita_id))
+
+        except ValueError as error:
+            db.rollback()
+            flash(str(error), "danger")
+
+        except sqlite3.IntegrityError:
+            db.rollback()
+            flash("Ya existe una cita para ese empleado en ese horario.", "danger")
+
+        except Exception:
+            db.rollback()
+            flash("Se ha producido un error al reprogramar la cita.", "danger")
+
+    return render_template("agenda/reprogramar.html", cita=cita)
+
+
+@citas_bp.route("/cancelar/<int:cita_id>", methods=["POST"])
+@login_required
+def cancelar(cita_id):
+    db = get_db()
+
+    try:
+        agenda_service.cancelar_cita(db, cita_id)
+        flash("La cita se ha cancelado y las reservas de insumos se han liberado.", "success")
+
+    except ValueError as error:
+        db.rollback()
+        flash(str(error), "danger")
+
+    except Exception:
+        db.rollback()
+        flash("Se ha producido un error al cancelar la cita.", "danger")
+
+    return redirect(url_for("citas.listado"))

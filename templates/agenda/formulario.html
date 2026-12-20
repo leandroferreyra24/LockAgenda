@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block content %}
@@ -7,94 +8,153 @@
 <form method="POST">
 
     <label>Cliente</label>
-
     <select name="cliente_id" required>
-
         <option value="">Seleccionar cliente</option>
-
         {% for cliente in clientes %}
-
-            <option value="{{ cliente.id }}">
-                {{ cliente.nombre }}
-            </option>
-
+            <option value="{{ cliente.id }}">{{ cliente.nombre }}</option>
         {% endfor %}
-
     </select>
-
 
     <label>Servicio</label>
-
     <select name="servicio_id" required>
-
         <option value="">Seleccionar servicio</option>
-
         {% for servicio in servicios %}
-
-            <option value="{{ servicio.id }}">
-                {{ servicio.nombre }}
-            </option>
-
+            <option value="{{ servicio.id }}">{{ servicio.nombre }}</option>
         {% endfor %}
-
     </select>
-
 
     <label>Empleado</label>
-
     <select name="usuario_id" required>
-
         <option value="">Seleccionar empleado</option>
-
         {% for usuario in usuarios %}
-
-            <option value="{{ usuario.id }}">
-                {{ usuario.email }}
-            </option>
-
+            <option value="{{ usuario.id }}">{{ usuario.email }}</option>
         {% endfor %}
-
     </select>
 
-
     <label>Fecha</label>
-
-    <input
-        type="date"
-        name="fecha"
-        required
-    >
-
+    <input type="date" name="fecha" required>
 
     <label>Hora</label>
-
-    <input
-        type="time"
-        name="hora"
-        required
-    >
-
+    <input type="time" name="hora" required>
 
     <label>Duración (minutos)</label>
-
-    <input
-        type="number"
-        name="duracion_minutos"
-        min="1"
-        value="60"
-        required
-    >
-
+    <input type="number" name="duracion_minutos" min="1" value="60" required>
 
     <label>Descripción</label>
-
     <textarea name="descripcion"></textarea>
 
+    <hr>
 
-    <button type="submit">
-        Guardar cita
-    </button>
+    <h3>Insumos necesarios</h3>
 
-</form>
+    
+<!-- Buscador de insumos -->
+    <div class="filtros-insumos">
+
+        <label for="buscar-insumo">Buscar insumo</label>
+
+        <input
+            type="text"
+            id="buscar-insumo"
+            placeholder="Escribe el nombre del insumo..."
+        >
+
+    </div>
+
+    <label>
+        
+    </label>
+
+
+    <!-- Tabla de insumos -->
+    <div class="tabla-contenedor">
+
+        <table class="tabla densa">
+
+            <thead>
+                <tr>
+                    <th>Insumo</th>
+                    <th>Categoría</th>
+                    <th>Disponible</th>
+                    <th>Cantidad a reservar</th>
+                </tr>
+            </thead>
+
+            <tbody id="lista-insumos">
+
+                {% for insumo in insumos %}
+
+                <tr
+                    class="fila-insumo"
+                    data-nombre="{{ insumo.nombre|lower }}"
+                >
+
+                    <td>{{ insumo.nombre }}</td>
+
+                    <td>{{ insumo.categoria_nombre }}</td>
+
+                    <td>{{ insumo.stock_disponible }}</td>
+
+                    <td>
+                        <input
+                            type="number"
+                            name="insumo_{{ insumo.id }}"
+                            min="1"
+                            max="{{ insumo.stock_disponible }}"
+                            placeholder="0"
+                            {% if insumo.stock_disponible == 0 %}
+                                disabled
+                            {% endif %}
+                        >
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <p id="sin-resultados" style="display: none;">
+            No se encontraron insumos con ese nombre.
+        </p>
+
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const buscador = document.getElementById("buscar-insumo");
+        const filas = document.querySelectorAll(".fila-insumo");
+        const mensajeSinResultados = document.getElementById("sin-resultados");
+
+        function filtrarInsumos() {
+
+            const texto = buscador.value.trim().toLowerCase();
+            let resultados = 0;
+
+            filas.forEach(function (fila) {
+
+                const nombre = fila.dataset.nombre;
+                const mostrar = nombre.includes(texto);
+
+                fila.style.display = mostrar ? "" : "none";
+
+                if (mostrar) {
+                    resultados++;
+                }
+
+            });
+
+            mensajeSinResultados.style.display =
+                resultados === 0 ? "block" : "none";
+        }
+
+        buscador.addEventListener("input", filtrarInsumos);
+
+    });
+    </script>
+
 
 {% endblock %}

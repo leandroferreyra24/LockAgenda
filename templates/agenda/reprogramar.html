@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Reprogramar cita - LockAgenda{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Reprogramar cita</h2>
+
+    <p>
+        Cliente: <strong>{{ cita.cliente_nombre }}</strong>
+    </p>
+
+    <p>
+        Servicio: <strong>{{ cita.servicio_nombre }}</strong>
+    </p>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label for="fecha" class="form-label">Nueva fecha</label>
+
+            <input
+                type="date"
+                id="fecha"
+                name="fecha"
+                class="form-control"
+                value="{{ cita.fecha }}"
+                required
+            >
+        </div>
+
+        <div class="mb-3">
+            <label for="hora" class="form-label">Nueva hora</label>
+
+            <input
+                type="time"
+                id="hora"
+                name="hora"
+                class="form-control"
+                value="{{ cita.hora }}"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Guardar cambios
+        </button>
+
+        <a href="{{ url_for('citas.listado') }}"
+           class="btn btn-secondary">
+            Volver
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

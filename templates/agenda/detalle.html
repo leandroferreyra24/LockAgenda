@@ -1,13 +1,9 @@
 {% extends "base.html" %}
 
 {% block content %}
-
 <div class="cabecera-listado">
     <h1>Detalle de la cita</h1>
-
-    <a class="btn-secundario" href="{{ url_for('citas.listado') }}">
-        Volver a la agenda
-    </a>
+    <a class="btn-secundario" href="{{ url_for('citas.listado') }}">Volver a la agenda</a>
 </div>
 
 <div class="ficha">
@@ -32,4 +28,47 @@
     </dl>
 </div>
 
+<h2>Insumos asignados</h2>
+{% if insumos %}
+    <div class="tabla-contenedor">
+        <table class="tabla densa">
+            <thead>
+                <tr>
+                    <th>Insumo</th>
+                    <th>Cantidad</th>
+                    <th>Estado de reserva</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for insumo in insumos %}
+                <tr>
+                    <td>{{ insumo.nombre }}</td>
+                    <td>{{ insumo.cantidad }}</td>
+                    <td>
+                        {% if cita.estado == 'CANCELADA' %}
+                            Liberada por cancelación
+                        {% elif cita.estado == 'FINALIZADA' %}
+                            Pendiente de reflejar según el cierre del trabajo
+                        {% else %}
+                            Reservada
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <p>Esta cita no tiene insumos asociados.</p>
+{% endif %}
+
+{% if cita.estado == 'CONFIRMADA' %}
+    <div class="acciones-detalle">
+        <a class="btn" href="{{ url_for('citas.reprogramar', cita_id=cita.id) }}">Reprogramar</a>
+        <form method="POST" action="{{ url_for('citas.cancelar', cita_id=cita.id) }}"
+              onsubmit="return confirm('¿Deseas cancelar esta cita?');">
+            <button type="submit" class="btn-secundario btn-peligro">Cancelar cita</button>
+        </form>
+    </div>
+{% endif %}
 {% endblock %}
