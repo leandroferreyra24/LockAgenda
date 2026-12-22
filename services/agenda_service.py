@@ -105,6 +105,70 @@ def obtener_datos_formulario(db):
     return clientes, servicios, usuarios
 
 
+def obtener_insumos_disponibles(db):
+    """Lista insumos activos y calcula cuánto stock se puede reservar."""
+    return listar_insumos_disponibles_para_reserva(db)
+
+
+def obtener_insumos_de_cita(db, cita_id):
+    return obtener_insumos_cita(db, cita_id)
+
+
+def _validar_insumos(db, insumos):
+    """
+    Valida la lista recibida del formulario.
+    El formato esperado es:
+    [{"insumo_id": 1, "cantidad": 2}, ...]
+    """
+    if insumos is None:
+        return []
+
+    if not isinstance(insumos, list):
+        raise ValueError("La selección de insumos no es válida.")
+
+    normalizados = []
+    ids_vistos = set()
+
+    for item in insumos:
+        try:
+            insumo_id = int(item["insumo_id"])
+            cantidad = int(item["cantidad"])
+        except (KeyError, TypeError, ValueError):
+            raise ValueError("Debes indicar un insumo y una cantidad válida.")
+
+        if insumo_id <= 0 or cantidad <= 0:
+            raise ValueError("La cantidad de cada insumo debe ser mayor que cero.")
+
+        if insumo_id in ids_vistos:
+            raise ValueError("No puedes seleccionar dos veces el mismo insumo.")
+
+        ids_vistos.add(insumo_id)
+
+        insumo = db.execute("""
+            SELECT id, nombre, stock_actual, stock_reservado, activo
+            FROM insumos
+            WHERE id = ?
+        """, (insumo_id,)).fetchone()
+
+        if insumo is None or insumo["activo"] != 1:
+            raise ValueError("Uno de los insumos seleccionados no existe o está inactivo.")
+
+        disponible = insumo["stock_actual"] - insumo["stock_reservado"]
+
+        if cantidad > disponible:
+            raise ValueError(
+                f"Stock insuficiente para '{insumo['nombre']}'. "
+                f"Disponible: {disponible}; solicitado: {cantidad}."
+            )
+
+        normalizados.append({
+            "insumo_id": insumo_id,
+            "cantidad": cantidad,
+            "nombre": insumo["nombre"]
+        })
+
+    return normalizados
+
 
 def crear_cita(
     db,
@@ -227,3 +291,46 @@ def reprogramar_cita(db, cita_id, fecha, hora):
         raise
 
 
+def cancelar_cita(db, cita_id):
+    """
+    Cancela una cita confirmada y libera sus reservas una sola vez.
+    No borra la cita ni su histórico de insumos.
+    """
+    try:
+        db.execute("BEGIN IMMEDIATE")
+
+        cita = db.execute("""
+            SELECT id, estado FROM citas WHERE id = ?
+        """, (cita_id,)).fetchone()
+
+        if cita is None:
+            raise ValueError("La cita solicitada no existe.")
+
+        if cita["estado"] != "CONFIRMADA":
+            raise ValueError("La cita no está confirmada o ya fue cancelada.")
+
+        asignaciones = obtener_insumos_cita(db, cita_id)
+
+        for item in asignaciones:
+            resultado = db.execute("""
+                UPDATE insumos
+                SET stock_reservado = stock_reservado - ?
+                WHERE id = ? AND stock_reservado >= ?
+            """, (
+                item["cantidad"], item["insumo_id"], item["cantidad"]
+            ))
+
+            if resultado.rowcount != 1:
+                raise ValueError(
+                    f"No se pudo liberar correctamente la reserva de '{item['nombre']}'."
+                )
+
+        db.execute("""
+            UPDATE citas SET estado = 'CANCELADA' WHERE id = ?
+        """, (cita_id,))
+
+        db.commit()
+
+    except Exception:
+        db.rollback()
+        raise

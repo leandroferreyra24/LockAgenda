@@ -757,3 +757,39 @@ form + h2 {
 .tabla.densa thead th {
     white-space: normal;
 }
+
+/* Botones de acción al pie del detalle de la cita */
+.acciones-detalle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* El formulario de cancelar no debe heredar el estilo de tarjeta */
+.acciones-detalle form {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    max-width: none;
+}
+
+.acciones-detalle .btn,
+.acciones-detalle button {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.btn-secundario.btn-peligro {
+    color: var(--error);
+    cursor: pointer;
+}
+
+.btn-secundario.btn-peligro:hover {
+    color: var(--error);
+    border-color: var(--error);
+    background-color: var(--error-suave);
+}
