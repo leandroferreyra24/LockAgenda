@@ -760,3 +760,5 @@ pytest -v
 ¿Te gustaría que prepare también la estructura de ramas de Git (`main`, `develop`, `feature/HU-01`, etc.) o algún diagrama UML de secuencia para añadir a la memoria académica del proyecto?
 
 ________________
+
+

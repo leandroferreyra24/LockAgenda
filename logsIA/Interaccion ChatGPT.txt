@@ -4042,3 +4042,431 @@ Corregir errores.
 Documentar y guardar la versión en Git.
 Si sigues esta secuencia y no intentas programar varios módulos simultáneamente sin haber terminado sus dependencias, tendrás una metodología mucho más sencilla de seguir.
 
+
+que tanto hay que modificar para agregar un filtro por categorias y un buscador de insumos a la hora de agregar un insumo al generar una cita
+No sería una modificación demasiado grande. Podemos agregar ambas funcionalidades sin cambiar la estructura de LockAgenda ni modificar el funcionamiento de las reservas.
+
+Mi recomendación es incorporar dos controles en el apartado de selección de insumos de «Nueva cita»:
+
+Filtro por categoría: permite mostrar solamente los insumos de una categoría, por ejemplo, llaves, mandos o cilindros.
+
+Buscador: permite escribir parte del nombre del insumo para encontrarlo rápidamente.
+
+Ambos filtros deberían funcionar simultáneamente. Por ejemplo, seleccionar la categoría «Mandos» y escribir «garaje» para ver únicamente los mandos relacionados con esa búsqueda.
+
+Archivos que habría que modificar
+Para hacerlo de forma sencilla, bastaría con modificar principalmente estos tres archivos:
+
+Archivo
+
+Modificación
+
+services/agenda_service.py
+
+Obtener los insumos activos y sus categorías desde SQLite.
+
+controllers/cita_controller.py
+
+Enviar los insumos y las categorías a la plantilla de nueva cita.
+
+templates/agenda/formulario.html
+
+Incorporar el selector de categorías, el buscador y el filtrado dinámico.
+
+No sería necesario modificar:
+
+schema.sql.
+
+La estructura de las tablas.
+
+Las relaciones entre citas e insumos.
+
+La lógica de reserva de inventario.
+
+La conexión con SQLite.
+
+Cómo quedaría visualmente
+Insumos para la cita
+
+Buscar insumo
+Escribe el nombre del insumo...
+Filtrar por categoría
+Resultados de ejemplo
+
+Mando garaje
+
+Categoría: Mandos · Disponible: 12
+
+Cantidad
+
+0
+Mando universal
+
+Categoría: Mandos · Disponible: 8
+
+Cantidad
+
+0
+Vista ilustrativa de cómo quedaría el selector dentro del formulario.
+Cómo funcionaría
+Al abrir «Nueva cita», se cargan los insumos activos.
+
+Al seleccionar una categoría, se muestran únicamente sus insumos.
+
+Al escribir en el buscador, se filtran por nombre.
+
+Si se utilizan ambos controles, se aplican los dos filtros simultáneamente.
+
+Las cantidades seleccionadas se mantienen aunque cambies de categoría o realices otra búsqueda.
+
+Al guardar la cita, se envían las cantidades seleccionadas al proceso de reserva que ya estamos implementando.
+
+Mi recomendación: hacer el filtrado con JavaScript en el propio formulario. Así evitamos crear rutas adicionales, hacer consultas constantes al servidor y complicar innecesariamente el proyecto.
+
+En definitiva, es una mejora pequeña de interfaz con una adaptación sencilla del servicio y del controlador. Podemos implementarla sin alterar las HU-16 ni HU-19, y además hará mucho más cómodo trabajar con inventarios que tengan bastantes insumos.
+
+adelante dame las modificaciones
+Vamos a implementarlo sobre la versión del proyecto que me has compartido. La modificación afectará a tres archivos y no necesitarás cambiar la base de datos.
+
+El resultado tendrá un buscador por nombre y un filtro por categoría. Los dos funcionarán simultáneamente y las cantidades introducidas se conservarán al filtrar.
+
+1. Modificar services/agenda_service.py
+Primero, vamos a incorporar la función que obtiene las categorías activas.
+
+Abre services/agenda_service.py y localiza esta función:
+
+def obtener_insumos_disponibles(db):
+    """Lista insumos activos y calcula cuánto stock se puede reservar."""
+    return listar_insumos_disponibles_para_reserva(db)
+
+Asegúrate de que la función que utiliza está importada al principio del archivo:
+
+from models.insumo_model import listar_insumos_disponibles_para_reserva
+
+Esto también corrige el error anterior de NameError si todavía no lo habías solucionado.
+
+Ahora, justo debajo de obtener_insumos_disponibles, añade:
+
+def listar_categorias_para_formulario(db):
+    """
+    Devuelve las categorías activas para el filtro de insumos.
+    """
+    return db.execute("""
+        SELECT id, nombre
+        FROM categorias
+        WHERE activo = 1
+        ORDER BY nombre
+    """).fetchall()
+
+No elimines ni sustituyas ninguna otra función.
+
+2. Modificar controllers/cita_controller.py
+Busca dentro de la función nueva() este fragmento:
+
+clientes, servicios, usuarios = agenda_service.obtener_datos_formulario(db)
+insumos_disponibles = agenda_service.obtener_insumos_disponibles(db)
+
+Sustitúyelo por:
+
+clientes, servicios, usuarios = agenda_service.obtener_datos_formulario(db)
+
+insumos_disponibles = agenda_service.obtener_insumos_disponibles(db)
+
+categorias = agenda_service.listar_categorias_para_formulario(db)
+
+Después, busca el return render_template que aparece a continuación y déjalo así:
+
+return render_template(
+    "agenda/formulario.html",
+    clientes=clientes,
+    servicios=servicios,
+    usuarios=usuarios,
+    insumos=insumos_disponibles,
+    categorias=categorias
+)
+
+Con esto, el controlador envía las categorías a la plantilla.
+
+3. Modificar templates/agenda/formulario.html
+En este caso, te recomiendo sustituir el contenido completo del archivo por el siguiente código.
+
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Nueva cita</h2>
+
+<form method="POST">
+
+    <label>Cliente</label>
+    <select name="cliente_id" required>
+        <option value="">Seleccionar cliente</option>
+        {% for cliente in clientes %}
+            <option value="{{ cliente.id }}">{{ cliente.nombre }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Servicio</label>
+    <select name="servicio_id" required>
+        <option value="">Seleccionar servicio</option>
+        {% for servicio in servicios %}
+            <option value="{{ servicio.id }}">{{ servicio.nombre }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Empleado</label>
+    <select name="usuario_id" required>
+        <option value="">Seleccionar empleado</option>
+        {% for usuario in usuarios %}
+            <option value="{{ usuario.id }}">{{ usuario.email }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Fecha</label>
+    <input type="date" name="fecha" required>
+
+    <label>Hora</label>
+    <input type="time" name="hora" required>
+
+    <label>Duración (minutos)</label>
+    <input type="number" name="duracion_minutos" min="1" value="60" required>
+
+    <label>Descripción</label>
+    <textarea name="descripcion"></textarea>
+
+    <hr>
+
+    <h3>Insumos necesarios</h3>
+
+    <p>
+        Busca los insumos por nombre o filtra por categoría.
+        Indica la cantidad que deseas reservar.
+    </p>
+
+    {% if insumos %}
+
+        <!-- Filtros -->
+        <div class="filtros-insumos">
+
+            <div>
+                <label for="buscar-insumo">Buscar insumo</label>
+
+                <input
+                    type="text"
+                    id="buscar-insumo"
+                    placeholder="Escribe el nombre del insumo..."
+                >
+            </div>
+
+            <div>
+                <label for="filtro-categoria">Filtrar por categoría</label>
+
+                <select id="filtro-categoria">
+                    <option value="">Todas las categorías</option>
+
+                    {% for categoria in categorias %}
+                        <option value="{{ categoria.id }}">
+                            {{ categoria.nombre }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <button type="button" id="limpiar-filtros">
+                Limpiar filtros
+            </button>
+
+        </div>
+
+        <!-- Tabla de insumos -->
+        <div class="tabla-contenedor">
+
+            <table class="tabla densa">
+
+                <thead>
+                    <tr>
+                        <th>Insumo</th>
+                        <th>Categoría</th>
+                        <th>Disponible</th>
+                        <th>Cantidad a reservar</th>
+                    </tr>
+                </thead>
+
+                <tbody id="lista-insumos">
+
+                    {% for insumo in insumos %}
+
+                    <tr
+                        class="fila-insumo"
+                        data-nombre="{{ insumo.nombre|lower }}"
+                        data-categoria="{{ insumo.categoria_id }}"
+                    >
+
+                        <td>{{ insumo.nombre }}</td>
+
+                        <td>{{ insumo.categoria_nombre }}</td>
+
+                        <td>{{ insumo.stock_disponible }}</td>
+
+                        <td>
+                            <input
+                                type="number"
+                                name="insumo_{{ insumo.id }}"
+                                min="1"
+                                max="{{ insumo.stock_disponible }}"
+                                placeholder="0"
+                                {% if insumo.stock_disponible == 0 %}
+                                    disabled
+                                {% endif %}
+                            >
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <p id="sin-resultados" style="display: none;">
+                No se encontraron insumos con los filtros seleccionados.
+            </p>
+
+        </div>
+
+    {% else %}
+
+        <p>No hay insumos activos registrados en el inventario.</p>
+
+    {% endif %}
+
+    <hr>
+
+    <button type="submit">
+        Guardar cita y reservar insumos
+    </button>
+
+</form>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const buscador = document.getElementById("buscar-insumo");
+    const filtroCategoria = document.getElementById("filtro-categoria");
+    const botonLimpiar = document.getElementById("limpiar-filtros");
+
+    const filas = document.querySelectorAll(".fila-insumo");
+    const mensajeSinResultados = document.getElementById("sin-resultados");
+
+    function filtrarInsumos() {
+
+        const texto = buscador.value.trim().toLowerCase();
+        const categoria = filtroCategoria.value;
+
+        let resultados = 0;
+
+        filas.forEach(function (fila) {
+
+            const nombre = fila.dataset.nombre;
+            const categoriaInsumo = fila.dataset.categoria;
+
+            const coincideNombre = nombre.includes(texto);
+
+            const coincideCategoria =
+                categoria === "" || categoriaInsumo === categoria;
+
+            const mostrar = coincideNombre && coincideCategoria;
+
+            fila.style.display = mostrar ? "" : "none";
+
+            if (mostrar) {
+                resultados++;
+            }
+
+        });
+
+        mensajeSinResultados.style.display =
+            resultados === 0 ? "block" : "none";
+    }
+
+    buscador.addEventListener("input", filtrarInsumos);
+
+    filtroCategoria.addEventListener("change", filtrarInsumos);
+
+    botonLimpiar.addEventListener("click", function () {
+
+        buscador.value = "";
+        filtroCategoria.value = "";
+
+        filtrarInsumos();
+
+    });
+
+});
+</script>
+
+{% endblock %}
+
+Importante: he utilizado data-categoria="{{ insumo.categoria_id }}". Para que esto funcione, la consulta listar_insumos_disponibles_para_reserva() de models/insumo_model.py debe devolver también i.categoria_id.
+
+En tu versión anterior esa consulta no lo incluía. Por tanto, modifica su SELECT:
+
+Busca:
+
+SELECT
+    i.id,
+    i.nombre,
+    i.precio,
+
+Y cámbialo por:
+
+SELECT
+    i.id,
+    i.nombre,
+    i.categoria_id,
+    i.precio,
+
+El resto de la consulta se mantiene igual.
+
+4. Probar los cambios
+Guarda todos los archivos con Ctrl + S.
+
+Reinicia Flask si no se ha recargado automáticamente:
+
+python app.py
+
+Entra en:
+
+http://127.0.0.1:5000/citas/nueva
+Pruebas que debes realizar
+Lista de comprobación
+
+0 de 7 comprobaciones
+
+0%
+
+
+Al abrir Nueva cita aparecen las categorías disponibles.
+
+Al seleccionar una categoría solo aparecen sus insumos.
+
+Al escribir parte del nombre se filtran los resultados.
+
+Al combinar categoría y búsqueda se aplican ambos filtros.
+
+Al limpiar los filtros vuelven a aparecer todos los insumos.
+
+Las cantidades introducidas se conservan al cambiar los filtros.
+
+Al guardar la cita se reservan las cantidades seleccionadas.
+5. Resultado esperado
+La selección de insumos ahora será mucho más cómoda, especialmente cuando el inventario tenga muchos registros.
+
+Además, esta mejora no cambia la lógica de HU-16 ni HU-19: los insumos seleccionados siguen enviándose mediante los campos insumo_ID, y el servicio sigue siendo responsable de validar y reservar el stock.
+
+Cuando lo pruebes, el siguiente paso será revisar el resultado de una creación real de cita para comprobar que los filtros no interfieren con las reservas.
+

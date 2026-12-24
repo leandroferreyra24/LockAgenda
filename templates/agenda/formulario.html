@@ -3,7 +3,9 @@
 
 {% block content %}
 
-<h2>Nueva cita</h2>
+<div class="cabecera-listado">
+    <h1>Nueva cita</h1>
+</div>
 
 <form method="POST">
 
@@ -43,9 +45,7 @@
     <label>Descripción</label>
     <textarea name="descripcion"></textarea>
 
-    <hr>
-
-    <h3>Insumos necesarios</h3>
+    <h2>Insumos necesarios</h2>
 
     
 <!-- Buscador de insumos -->
@@ -60,11 +60,6 @@
         >
 
     </div>
-
-    <label>
-        
-    </label>
-
 
     <!-- Tabla de insumos -->
     <div class="tabla-contenedor">
@@ -153,8 +148,27 @@
 
         buscador.addEventListener("input", filtrarInsumos);
 
+        // Evita que Enter en el buscador guarde la cita sin querer.
+        buscador.addEventListener("keydown", function (evento) {
+            if (evento.key === "Enter") {
+                evento.preventDefault();
+            }
+        });
+
     });
     </script>
+
+    <div class="form-acciones">
+        <button type="submit">
+            Guardar cita
+        </button>
+
+        <a class="btn-secundario" href="{{ url_for('citas.listado') }}">
+            Volver
+        </a>
+    </div>
+
+</form>
 
 
 {% endblock %}

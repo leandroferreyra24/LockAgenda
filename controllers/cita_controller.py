@@ -99,18 +99,18 @@ def nueva():
 
         except (ValueError, TypeError) as error:
             db.rollback()
-            flash(str(error), "danger")
+            flash(str(error), "error")
 
         except sqlite3.IntegrityError:
             db.rollback()
             flash(
                 "No se pudo guardar la cita. Comprueba que el empleado no tenga otra cita en ese horario.",
-                "danger"
+                "error"
             )
 
         except Exception:
             db.rollback()
-            flash("Se ha producido un error al registrar la cita.", "danger")
+            flash("Se ha producido un error al registrar la cita.", "error")
 
     clientes, servicios, usuarios = agenda_service.obtener_datos_formulario(db)
 
@@ -132,7 +132,7 @@ def detalle(cita_id):
     cita = agenda_service.obtener_cita(db, cita_id)
 
     if cita is None:
-        flash("La cita solicitada no existe.", "warning")
+        flash("La cita solicitada no existe.", "error")
         return redirect(url_for("citas.listado"))
 
     insumos = agenda_service.obtener_insumos_de_cita(db, cita_id)
@@ -151,7 +151,7 @@ def reprogramar(cita_id):
     cita = agenda_service.obtener_cita(db, cita_id)
 
     if cita is None:
-        flash("La cita solicitada no existe.", "warning")
+        flash("La cita solicitada no existe.", "error")
         return redirect(url_for("citas.listado"))
 
     if request.method == "POST":
@@ -172,15 +172,15 @@ def reprogramar(cita_id):
 
         except ValueError as error:
             db.rollback()
-            flash(str(error), "danger")
+            flash(str(error), "error")
 
         except sqlite3.IntegrityError:
             db.rollback()
-            flash("Ya existe una cita para ese empleado en ese horario.", "danger")
+            flash("Ya existe una cita para ese empleado en ese horario.", "error")
 
         except Exception:
             db.rollback()
-            flash("Se ha producido un error al reprogramar la cita.", "danger")
+            flash("Se ha producido un error al reprogramar la cita.", "error")
 
     return render_template("agenda/reprogramar.html", cita=cita)
 
@@ -196,10 +196,10 @@ def cancelar(cita_id):
 
     except ValueError as error:
         db.rollback()
-        flash(str(error), "danger")
+        flash(str(error), "error")
 
     except Exception:
         db.rollback()
-        flash("Se ha producido un error al cancelar la cita.", "danger")
+        flash("Se ha producido un error al cancelar la cita.", "error")
 
     return redirect(url_for("citas.listado"))

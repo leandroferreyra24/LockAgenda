@@ -40,3 +40,136 @@ Título de la tabla: la tabla 4.3 se titula «Tabla 1. Tareas técnicas del spri
 Informes: HU-06 y HU-07 hablan de comprobar los datos «en reportes», que no existen en este sprint. Lo adapté al encabezado de la interfaz.
 
 Si quieres, el siguiente paso puede ser preparar los commits por tarea para tu repositorio de GitHub.
+
+
+Revisa el fichero y marca porque no funcionan todas las rutas de citas/
+
+Revisando las rutas de citas.
+
+Voy a revisar el proyecto para localizar por qué fallan las rutas de citas/.
+
+Las rutas de citas/ fallan porque la base de datos instance/lockagenda.db está desactualizada respecto al código. Lo he reproducido en una copia del proyecto, sin modificar tu fichero.
+
+La causa principal
+Ruta	Error con tu base de datos actual
+/citas/	no such table: citas
+/citas/nueva	no such column: apellido
+/citas/detalle/<id>	no such table: citas
+/citas/reprogramar/<id>	no such table: citas
+/citas/cancelar/<id>	No rompe la página, porque el except captura el error, pero no puede cancelar
+
+Hay dos problemas:
+
+Faltan las tablas citas y cita_insumos. Están en schema.sql, pero no en tu base de datos.
+Falta la columna usuarios.apellido. La usan las consultas de services/agenda_service.py.
+
+Ejecutar solo python init_db.py no basta: crea las tablas que faltan, pero CREATE TABLE IF NOT EXISTS no añade columnas a una tabla que ya existe.
+
+Solución: haz una copia de lockagenda.db y ejecuta esto desde la carpeta del proyecto:
+
+bash
+python init_db.py
+python -c "import sqlite3; c=sqlite3.connect('instance/lockagenda.db'); c.execute('ALTER TABLE usuarios ADD COLUMN apellido TEXT'); c.commit()"
+
+Con esto las páginas ya cargan. detalle y reprogramar redirigen al listado mientras no exista la cita solicitada, y eso es correcto.
+
+Otros fallos que verás después
+No aparecen los botones de reprogramar y cancelar. La base de datos guarda CONFIRMADA, pero templates/agenda/listado.html compara con 'confirmada'. Usa 'CONFIRMADA', 'CANCELADA' y 'FINALIZADA' (la plantilla dice 'completada').
+No se puede reutilizar el horario de una cita cancelada. UNIQUE (usuario_id, fecha, hora) en schema.sql también cuenta las canceladas, y sale el error genérico al registrar. Habría que sustituirlo por un índice único solo para las confirmadas. En una tabla ya creada, esto obliga a recrearla.
+No se puede llegar a la agenda desde el menú. templates/base.html no tiene enlace a citas.listado, y el listado tampoco enlaza al detalle.
+
+Además, tres de tus cuatro clientes están inactivos, así que en el formulario de nueva cita solo aparecerá uno.
+
+Si quieres, aplico las correcciones y te devuelvo el ZIP.
+
+revisa el css para que los cuadros queden bien y los botones de editar y finalizar queden dentro del cuadro
+
+Buscando los botones de editar y finalizar.
+
+Voy a revisar el CSS y las plantillas para ajustar los cuadros y sus botones.
+
+Los botones ya quedan dentro del cuadro en la agenda. El problema era que sus plantillas usaban clases de Bootstrap (card, table, btn-warning), pero el proyecto no carga Bootstrap. Además, el formulario de cancelar heredaba el estilo de tarjeta y se dibujaba como un recuadro suelto.
+
+En LockAgenda_estilos.zip van tres archivos, para copiar sobre tu proyecto respetando las carpetas:
+
+templates/agenda/listado.html: usa los mismos estilos que Clientes y Servicios. También corrige 'confirmada' por 'CONFIRMADA', así que los botones aparecen, y el nombre del cliente enlaza al detalle.
+templates/agenda/detalle.html: ahora se muestra como una ficha dentro de su cuadro.
+static/css/style.css: añade el estilo de esos enlaces y ajusta un poco las tablas con muchas columnas, porque Inventario sobresalía unos píxeles.
+
+He entendido que "finalizar" es el botón ✖. Lo he llamado Cancelar porque eso es lo que hace: la aplicación todavía no tiene una acción para marcar una cita como finalizada. Si la necesitas, puedo añadirla.
+
+Lo he comprobado en un navegador con una copia del proyecto y la base de datos ya corregida. En agenda_vista.png puedes ver el resultado. En tu proyecto sigue haciendo falta el arreglo de la base de datos que te indiqué antes para que las rutas carguen.
+
+LockAgenda estilos
+ZIP
+Agenda vista
+Imagen
+·PNG
+style
+16.2 kB
+base
+1.9 kB
+detalle
+2.5 kB
+
+Revisa el template de detalle y dame la modificacion necesaria para pintar completamente el boton de reprogramar y cancelar.
+
+Los botones del final del detalle se veían mal porque el formulario de Cancelar heredaba el estilo global de form: fondo blanco, relleno de 32 px, borde y radio de tarjeta. El <button> también heredaba un margin-top: 28px. Las reglas que lo evitaban (.tabla form) solo funcionan dentro de una tabla. Además, .acciones-grupo no tiene separación con lo de arriba.
+
+Hay que hacer dos cambios.
+
+1. En detalle.html, el bloque final:
+
+html
+{% if cita.estado == 'CONFIRMADA' %}
+    <div class="acciones-detalle">
+        <a class="btn" href="{{ url_for('citas.reprogramar', cita_id=cita.id) }}">Reprogramar</a>
+        <form method="POST" action="{{ url_for('citas.cancelar', cita_id=cita.id) }}"
+              onsubmit="return confirm('¿Deseas cancelar esta cita?');">
+            <button type="submit" class="btn-secundario btn-peligro">Cancelar cita</button>
+        </form>
+    </div>
+{% endif %}
+
+Cambian acciones-grupo por acciones-detalle y btn-tabla por btn-secundario. Así «Cancelar cita» tiene el mismo tamaño que «Reprogramar».
+
+2. Al final de style.css:
+
+css
+/* Botones de acción al pie del detalle de la cita */
+.acciones-detalle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* El formulario de cancelar no debe heredar el estilo de tarjeta */
+.acciones-detalle form {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    max-width: none;
+}
+
+.acciones-detalle .btn,
+.acciones-detalle button {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.btn-secundario.btn-peligro {
+    color: var(--error);
+    cursor: pointer;
+}
+
+.btn-secundario.btn-peligro:hover {
+    color: var(--error);
+    border-color: var(--error);
+    background-color: var(--error-suave);
+}
+
+Lo he probado en un navegador con tus tres archivos. Los dos botones quedan en una fila, del mismo tamaño y alineados: «Reprogramar» relleno en verde y «Cancelar cita» con borde y texto rojo.
