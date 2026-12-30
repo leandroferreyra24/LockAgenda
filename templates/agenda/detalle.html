@@ -63,12 +63,48 @@
 {% endif %}
 
 {% if cita.estado == 'CONFIRMADA' %}
+
     <div class="acciones-detalle">
-        <a class="btn" href="{{ url_for('citas.reprogramar', cita_id=cita.id) }}">Reprogramar</a>
-        <form method="POST" action="{{ url_for('citas.cancelar', cita_id=cita.id) }}"
+
+        <a class="btn"
+           href="{{ url_for('citas.reprogramar', cita_id=cita.id) }}">
+            Reprogramar
+        </a>
+
+        <form method="POST"
+              action="{{ url_for('citas.cancelar', cita_id=cita.id) }}"
               onsubmit="return confirm('¿Deseas cancelar esta cita?');">
-            <button type="submit" class="btn-secundario btn-peligro">Cancelar cita</button>
+
+            <button type="submit"
+                    class="btn-secundario btn-peligro">
+                Cancelar cita
+            </button>
+
         </form>
+
+        <form class="accion-finalizar" method="POST"
+              action="{{ url_for('citas.finalizar', cita_id=cita.id) }}"
+              onsubmit="return confirm('¿Deseas finalizar este trabajo y descontar los insumos reservados?');">
+
+            <button type="submit" class="btn">
+                Finalizar trabajo
+            </button>
+
+        </form>
+
     </div>
+
+{% elif cita.estado == 'FINALIZADA' %}
+
+    <p class="message success">
+        Trabajo finalizado el {{ cita.fecha_finalizacion }}.
+    </p>
+
+{% elif cita.estado == 'CANCELADA' %}
+
+    <p class="message error">
+        Esta cita ha sido cancelada.
+    </p>
+
 {% endif %}
 {% endblock %}

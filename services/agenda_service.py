@@ -6,6 +6,7 @@ from models.cita_insumo_model import (
 )
 
 from models.insumo_model import listar_insumos_disponibles_para_reserva
+from services.stock_service import descontar_insumos
 
 def comprobar_solapamiento(
     db,
@@ -328,6 +329,53 @@ def cancelar_cita(db, cita_id):
         db.execute("""
             UPDATE citas SET estado = 'CANCELADA' WHERE id = ?
         """, (cita_id,))
+
+        db.commit()
+
+    except Exception:
+        db.rollback()
+        raise
+
+
+
+def finalizar_trabajo(db, cita_id, usuario_id):
+    """
+    Finaliza una cita y descuenta sus insumos en una única transacción.
+    """
+
+    try:
+        db.execute("BEGIN IMMEDIATE")
+
+        cita = db.execute("""
+            SELECT id, estado
+            FROM citas
+            WHERE id = ?
+        """, (cita_id,)).fetchone()
+
+        if cita is None:
+            raise ValueError("La cita solicitada no existe.")
+
+        if cita["estado"] != "CONFIRMADA":
+            raise ValueError(
+                "Solo se pueden finalizar citas confirmadas. "
+                "La cita puede estar cancelada o ya finalizada."
+            )
+
+        # Descontar insumos y registrar movimientos.
+        descontar_insumos(db, cita_id, usuario_id)
+
+        # Cambiar estado y guardar la fecha real de finalización.
+        resultado = db.execute("""
+            UPDATE citas
+            SET
+                estado = 'FINALIZADA',
+                fecha_finalizacion = CURRENT_TIMESTAMP
+            WHERE id = ?
+                AND estado = 'CONFIRMADA'
+        """, (cita_id,))
+
+        if resultado.rowcount != 1:
+            raise ValueError("No se pudo finalizar la cita.")
 
         db.commit()
 

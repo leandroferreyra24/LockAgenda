@@ -6,7 +6,8 @@ CREATE TABLE IF NOT EXISTS perfiles (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre TEXT NOT NULL UNIQUE,
     descripcion TEXT,
-    ac
+    activo INTEGER NOT NULL DEFAULT 1
+        CHECK (activo IN (0, 1))   
 );
 
 -- ======================================
@@ -202,6 +203,8 @@ CREATE TABLE IF NOT EXISTS citas (
     estado TEXT NOT NULL DEFAULT 'CONFIRMADA',
 
     fecha_creacion TEXT DEFAULT CURRENT_TIMESTAMP,
+
+    fecha_finalizacion TEXT,
 
     FOREIGN KEY (cliente_id)
         REFERENCES clientes(id),

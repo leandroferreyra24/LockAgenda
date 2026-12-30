@@ -793,3 +793,8 @@ form + h2 {
     border-color: var(--error);
     background-color: var(--error-suave);
 }
+
+/* Solo "Finalizar trabajo" se alinea a la derecha */
+.acciones-detalle .accion-finalizar {
+    margin-left: auto;
+}

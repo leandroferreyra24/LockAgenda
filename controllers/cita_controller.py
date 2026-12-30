@@ -7,7 +7,8 @@ from flask import (
     request,
     redirect,
     url_for,
-    flash
+    flash,
+    session
 )
 
 from controllers.auth_controller import login_required
@@ -203,3 +204,44 @@ def cancelar(cita_id):
         flash("Se ha producido un error al cancelar la cita.", "error")
 
     return redirect(url_for("citas.listado"))
+
+
+@citas_bp.route("/finalizar/<int:cita_id>", methods=["POST"])
+@login_required
+def finalizar(cita_id):
+
+    db = get_db()
+
+    try:
+        usuario_id = session.get("usuario_id")
+
+        if usuario_id is None:
+            flash("Debes iniciar sesión para realizar esta acción.", "error")
+            return redirect(url_for("auth.login"))
+
+        agenda_service.finalizar_trabajo(
+            db,
+            cita_id,
+            usuario_id
+        )
+
+        flash(
+            "El trabajo se ha finalizado correctamente y los insumos "
+            "han sido descontados del inventario.",
+            "success"
+        )
+
+    except ValueError as error:
+        db.rollback()
+        flash(str(error), "error")
+
+    except Exception:
+        db.rollback()
+        flash(
+            "Se ha producido un error al finalizar el trabajo.",
+            "error"
+        )
+
+    return redirect(
+        url_for("citas.detalle", cita_id=cita_id)
+    )
